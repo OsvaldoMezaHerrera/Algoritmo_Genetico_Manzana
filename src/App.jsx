@@ -1,62 +1,393 @@
-import React from 'react';
-import { Cpu, CheckCircle2, FlaskConical } from 'lucide-react';
-import { LEVELS, GENE_BOUNDS } from './engine/problem.js';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { Cpu, BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
+import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS } from './engine/problem.js';
+import { runAlgorithm, ALGORITHMS } from './engine/algorithms.js';
+import ControlsPanel from './components/ControlsPanel.jsx';
+import ScatterCanvas from './components/ScatterCanvas.jsx';
+import MetricsPanel from './components/MetricsPanel.jsx';
+
+function buildPresetParams(levelId) {
+  const lvl = LEVELS[levelId] ?? LEVELS[1];
+  return {
+    N: lvl.N,
+    T: lvl.T,
+    tauTam: lvl.tauTam,
+    tauBrix: lvl.tauBrix,
+    tauDef: lvl.tauDef,
+    pc: DEFAULT_GA_PARAMS.pc,
+    pm: DEFAULT_GA_PARAMS.pm,
+    elitismCount: DEFAULT_GA_PARAMS.elitismCount,
+  };
+}
 
 export default function App() {
+  // Configuración experimental
+  const [algorithmId, setAlgorithmId] = useState('AG-R');
+  const [levelId, setLevelId] = useState(1);
+  const [seed, setSeed] = useState(1);
+  const [customParams, setCustomParams] = useState(() => buildPresetParams(1));
+
+  // Estado del controlador de reproducción desacoplado
+  const [status, setStatus] = useState('idle'); // 'idle' | 'running' | 'paused' | 'completed'
+  const [runData, setRunData] = useState(null);
+  const [genIndex, setGenIndex] = useState(0);
+  const [tAnimMs, setTAnimMs] = useState(0);
+  const [speedGenPerSec, setSpeedGenPerSec] = useState(12);
+
+  // Referencias mutables para el bucle requestAnimationFrame sin cierres obsoletos
+  const rafIdRef = useRef(null);
+  const lastFrameTimeRef = useRef(0);
+  const stepAccumMsRef = useRef(0);
+  const animTotalMsRef = useRef(0);
+  const genIndexRef = useRef(0);
+  const maxGenRef = useRef(customParams.T);
+  const speedRef = useRef(speedGenPerSec);
+
+  useEffect(() => {
+    speedRef.current = speedGenPerSec;
+  }, [speedGenPerSec]);
+
+  const stopRaf = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => () => stopRaf(), [stopRaf]);
+
+  // Reinicio limpio al estado inicial ('idle')
+  const resetPlayback = useCallback(() => {
+    stopRaf();
+    setStatus('idle');
+    setRunData(null);
+    setGenIndex(0);
+    setTAnimMs(0);
+    genIndexRef.current = 0;
+    stepAccumMsRef.current = 0;
+    animTotalMsRef.current = 0;
+  }, [stopRaf]);
+
+  // Cambios de configuración detienen cualquier reproducción previa
+  const handleSelectAlgorithm = (nextAlg) => {
+    resetPlayback();
+    setAlgorithmId(nextAlg);
+  };
+
+  const handleSelectLevel = (nextLvl) => {
+    resetPlayback();
+    setLevelId(nextLvl);
+    setCustomParams(buildPresetParams(nextLvl));
+  };
+
+  const handleChangeSeed = (nextSeed) => {
+    resetPlayback();
+    setSeed(nextSeed);
+  };
+
+  const handleChangeCustomParam = (key, value) => {
+    resetPlayback();
+    setCustomParams((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleResetCustomParams = () => {
+    resetPlayback();
+    setCustomParams(buildPresetParams(levelId));
+  };
+
+  /**
+   * Ejecuta el motor algorítmico de forma 100% síncrona y aislada ANTES de iniciar
+   * cualquier fotograma de animación (garantizando separación estricta t_alg vs. t_anim).
+   */
+  const computeIsolatedRun = useCallback(() => {
+    const validSeed = Math.max(1, Math.min(999999, Math.floor(Number(seed) || 1)));
+    if (seed !== validSeed) {
+      setSeed(validSeed);
+    }
+
+    const config = {
+      level: levelId,
+      ...customParams,
+      recordHistory: true,
+    };
+
+    const result = runAlgorithm(algorithmId, config, validSeed);
+
+    // Precalcular conteo acumulado de factibles por paso para O(1) en BA
+    const cumulativeFeasible = [];
+    let runningSum = 0;
+    for (let i = 0; i < result.history.length; i += 1) {
+      runningSum += result.history[i].feasibleCount;
+      cumulativeFeasible.push(runningSum);
+    }
+
+    return {
+      ...result,
+      cumulativeFeasible,
+    };
+  }, [algorithmId, levelId, seed, customParams]);
+
+  // Bucle reactivo de animación mediante requestAnimationFrame
+  useEffect(() => {
+    if (status !== 'running' || !runData) {
+      return undefined;
+    }
+
+    lastFrameTimeRef.current = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.max(0, now - lastFrameTimeRef.current);
+      lastFrameTimeRef.current = now;
+
+      animTotalMsRef.current += dt;
+      stepAccumMsRef.current += dt;
+
+      const intervalMs = 1000 / Math.max(1, speedRef.current);
+      const maxG = maxGenRef.current;
+      let nextGen = genIndexRef.current;
+
+      if (stepAccumMsRef.current >= intervalMs) {
+        const steps = Math.floor(stepAccumMsRef.current / intervalMs);
+        stepAccumMsRef.current -= steps * intervalMs;
+        nextGen = Math.min(maxG, nextGen + steps);
+      }
+
+      setTAnimMs(animTotalMsRef.current);
+
+      if (nextGen !== genIndexRef.current) {
+        genIndexRef.current = nextGen;
+        setGenIndex(nextGen);
+      }
+
+      if (nextGen >= maxG) {
+        rafIdRef.current = null;
+        setStatus('completed');
+        return;
+      }
+
+      rafIdRef.current = requestAnimationFrame(tick);
+    };
+
+    rafIdRef.current = requestAnimationFrame(tick);
+    return () => stopRaf();
+  }, [status, runData, stopRaf]);
+
+  // Acción: Ejecutar desde t = 0
+  const handleRun = () => {
+    stopRaf();
+    const computed = computeIsolatedRun();
+    const lastGen = computed.history.length - 1;
+
+    maxGenRef.current = lastGen;
+    genIndexRef.current = 0;
+    stepAccumMsRef.current = 0;
+    animTotalMsRef.current = 0;
+
+    setRunData(computed);
+    setGenIndex(0);
+    setTAnimMs(0);
+    setStatus(lastGen <= 0 ? 'completed' : 'running');
+  };
+
+  // Acción: Pausar / Reanudar
+  const handleTogglePause = () => {
+    if (status === 'running') {
+      stopRaf();
+      setStatus('paused');
+    } else if (status === 'paused' && runData && genIndex < runData.history.length - 1) {
+      stepAccumMsRef.current = 0;
+      setStatus('running');
+    }
+  };
+
+  // Acción: Paso siguiente (t -> t + 1)
+  const handleNextStep = () => {
+    stopRaf();
+    const tStepStart = performance.now();
+
+    if (!runData || status === 'idle') {
+      const computed = computeIsolatedRun();
+      const lastGen = computed.history.length - 1;
+      maxGenRef.current = lastGen;
+      genIndexRef.current = 0;
+      stepAccumMsRef.current = 0;
+      animTotalMsRef.current = 0;
+
+      setRunData(computed);
+      setGenIndex(0);
+      setStatus(lastGen <= 0 ? 'completed' : 'paused');
+
+      requestAnimationFrame(() => {
+        const stepPaintMs = performance.now() - tStepStart;
+        animTotalMsRef.current += stepPaintMs;
+        setTAnimMs(animTotalMsRef.current);
+      });
+      return;
+    }
+
+    const lastGen = runData.history.length - 1;
+    if (genIndexRef.current < lastGen) {
+      const nextGen = genIndexRef.current + 1;
+      genIndexRef.current = nextGen;
+      setGenIndex(nextGen);
+      setStatus(nextGen >= lastGen ? 'completed' : 'paused');
+
+      requestAnimationFrame(() => {
+        const stepPaintMs = performance.now() - tStepStart;
+        animTotalMsRef.current += stepPaintMs;
+        setTAnimMs(animTotalMsRef.current);
+      });
+    }
+  };
+
+  const activeSnapshot = runData ? runData.history[genIndex] : null;
+  const activeCumulativeFeasible = runData ? runData.cumulativeFeasible[genIndex] : 0;
+  const maxGen = runData ? runData.history.length - 1 : customParams.T;
+
+  const thresholds = useMemo(
+    () => ({
+      tauTam: customParams.tauTam,
+      tauBrix: customParams.tauBrix,
+      tauDef: customParams.tauDef,
+    }),
+    [customParams.tauTam, customParams.tauBrix, customParams.tauDef]
+  );
+
+  const currentLeader = activeSnapshot?.best ?? null;
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 md:p-10">
-      <div className="max-w-5xl mx-auto space-y-6">
-        <header className="border-b border-slate-800 pb-6 flex items-start justify-between gap-4">
+    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-6 md:px-8 md:py-8">
+      <div className="max-w-[1440px] mx-auto space-y-6">
+        {/* Encabezado Académico */}
+        <header className="border-b border-slate-800/90 pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
               <Cpu className="w-4 h-4" />
-              Ingeniería — 7.º Cuatrimestre · Inteligencia Artificial
+              Ingeniería en Sistemas / IA · 7.º Cuatrimestre · Optimización con Restricciones
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold text-white">
-              Optimización con Restricciones en Selección de Manzana (AG-R)
+            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+              Selección Óptima de Manzana mediante Algoritmo Genético Restringido (AG-R)
             </h1>
-            <p className="text-slate-400 mt-2 text-sm md:text-base">
-              Motor algorítmico desacoplado listo (`BA`, `AG-E`, `AG-R`) con PRNG determinista Mulberry32 y protocolo reproducible de 270 corridas.
+            <p className="text-slate-400 mt-1 text-sm">
+              Simulador interactivo con separación estricta entre tiempo de cómputo algorítmico (
+              <code className="text-emerald-300 font-mono">t_alg</code>) y reproducción gráfica (
+              <code className="text-sky-300 font-mono">t_anim</code>).
             </p>
+          </div>
+
+          {/* Fórmulas de referencia rápida */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5 text-xs font-mono text-slate-300 space-y-1 shrink-0">
+            <div className="flex items-center gap-1.5 text-[11px] font-sans font-semibold text-slate-400 uppercase">
+              <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+              Modelo Matemático Activo
+            </div>
+            <div>
+              Q(g) = 100·[0.35·n_tam + 0.45·n_brix + 0.20·(1 − n_def)]
+            </div>
+            <div className="text-slate-400">
+              V(g) = v_tam + 4·v_brix + 3·v_def · Factible ⇔ V(g) = 0
+            </div>
           </div>
         </header>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {Object.values(LEVELS).map((lvl) => (
-            <div
-              key={lvl.id}
-              className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-emerald-400">
-                  Nivel {lvl.id} — {lvl.name}
-                </span>
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              </div>
-              <div className="text-xs text-slate-300 space-y-1 font-mono">
-                <div>τ_tam ≥ {lvl.tauTam} mm</div>
-                <div>τ_brix ≥ {lvl.tauBrix} °Brix</div>
-                <div>τ_def ≤ {lvl.tauDef} %</div>
-                <div className="pt-2 text-slate-400">
-                  N = {lvl.N}, T = {lvl.T} ({lvl.N * (lvl.T + 1)} evals)
+        {/* Disposición Principal: Configuración (Izquierda) + Métricas y Lienzo 2D (Derecha) */}
+        <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Columna de Controles */}
+          <div className="lg:col-span-4">
+            <ControlsPanel
+              algorithmId={algorithmId}
+              onSelectAlgorithm={handleSelectAlgorithm}
+              levelId={levelId}
+              onSelectLevel={handleSelectLevel}
+              seed={seed}
+              onChangeSeed={handleChangeSeed}
+              customParams={customParams}
+              onChangeCustomParam={handleChangeCustomParam}
+              onResetCustomParams={handleResetCustomParams}
+              status={status}
+              currentGen={activeSnapshot ? activeSnapshot.gen : 0}
+              maxGen={maxGen}
+              speedGenPerSec={speedGenPerSec}
+              onChangeSpeed={setSpeedGenPerSec}
+              onRun={handleRun}
+              onTogglePause={handleTogglePause}
+              onNextStep={handleNextStep}
+              onReset={resetPlayback}
+            />
+          </div>
+
+          {/* Columna de Métricas Separadas + Plano Cartesiano 2D */}
+          <div className="lg:col-span-8 space-y-5">
+            <MetricsPanel
+              algorithmId={algorithmId}
+              tAlgMs={runData ? runData.tAlgMs : null}
+              tAnimMs={tAnimMs}
+              snapshot={activeSnapshot}
+              maxGen={maxGen}
+              populationSize={customParams.N}
+              cumulativeFeasibleCount={activeCumulativeFeasible}
+            />
+
+            <ScatterCanvas
+              snapshot={activeSnapshot}
+              thresholds={thresholds}
+              algorithmId={algorithmId}
+              status={status}
+            />
+
+            {/* Resumen cromosómico de la mejor solución hasta la generación actual */}
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2.5">
+                {currentLeader ? (
+                  currentLeader.feasible ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                  )
+                ) : (
+                  <Cpu className="w-4 h-4 text-slate-500 shrink-0" />
+                )}
+
+                <div>
+                  <span className="font-semibold text-slate-200">
+                    {currentLeader
+                      ? `Mejor vector cromosómico (${ALGORITHMS[algorithmId].shortName}, gen. ${activeSnapshot.gen}): `
+                      : 'Dominio continuo del cromosoma g = [x_tam, x_brix, x_def]: '}
+                  </span>
+                  {currentLeader ? (
+                    <span className="font-mono text-emerald-300">
+                      g* = [{currentLeader.genes[0].toFixed(2)} mm,{' '}
+                      {currentLeader.genes[1].toFixed(2)} °Brix,{' '}
+                      {currentLeader.genes[2].toFixed(2)} %]
+                    </span>
+                  ) : (
+                    <span className="font-mono text-slate-400">
+                      [{GENE_BOUNDS.tam.min}, {GENE_BOUNDS.tam.max}] mm × [
+                      {GENE_BOUNDS.brix.min}, {GENE_BOUNDS.brix.max}] °Brix × [
+                      {GENE_BOUNDS.def.min}, {GENE_BOUNDS.def.max}] %
+                    </span>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
-        </section>
 
-        <section className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 flex items-center gap-4 text-sm text-slate-300">
-          <FlaskConical className="w-5 h-5 text-amber-400 shrink-0" />
-          <div>
-            Espacio de búsqueda continuo:{' '}
-            <span className="font-mono text-slate-200">
-              x_tam ∈ [{GENE_BOUNDS.tam.min}, {GENE_BOUNDS.tam.max}] mm, x_brix ∈ [
-              {GENE_BOUNDS.brix.min}, {GENE_BOUNDS.brix.max}] °Brix, x_def ∈ [
-              {GENE_BOUNDS.def.min}, {GENE_BOUNDS.def.max}] %
-            </span>
-            . Ejecuta <code className="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300">npm run benchmark</code> para correr el protocolo experimental completo.
+              {currentLeader && (
+                <div className="font-mono text-[11px] flex items-center gap-3 text-slate-300">
+                  <span>Q = {currentLeader.Q.toFixed(2)}</span>
+                  <span>C = {currentLeader.C.toFixed(2)}</span>
+                  <span
+                    className={
+                      currentLeader.feasible
+                        ? 'text-emerald-400 font-semibold'
+                        : 'text-red-400 font-semibold'
+                    }
+                  >
+                    {currentLeader.feasible ? 'FACTIBLE (V = 0)' : `INVIABLE (V = ${currentLeader.V.toFixed(2)})`}
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
-        </section>
+        </main>
       </div>
     </div>
   );
