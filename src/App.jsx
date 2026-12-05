@@ -1,10 +1,18 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
-import { Cpu, BookOpen, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Cpu,
+  BookOpen,
+  CheckCircle2,
+  AlertCircle,
+  Activity,
+  FlaskConical,
+} from 'lucide-react';
 import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS } from './engine/problem.js';
 import { runAlgorithm, ALGORITHMS } from './engine/algorithms.js';
 import ControlsPanel from './components/ControlsPanel.jsx';
 import ScatterCanvas from './components/ScatterCanvas.jsx';
 import MetricsPanel from './components/MetricsPanel.jsx';
+import BenchmarkView from './components/BenchmarkView.jsx';
 
 function buildPresetParams(levelId) {
   const lvl = LEVELS[levelId] ?? LEVELS[1];
@@ -21,7 +29,11 @@ function buildPresetParams(levelId) {
 }
 
 export default function App() {
-  // Configuración experimental
+  // Pestaña activa de navegación principal
+  const [activeTab, setActiveTab] = useState('simulator'); // 'simulator' | 'benchmark'
+  const [benchmarkBundle, setBenchmarkBundle] = useState(null);
+
+  // Configuración experimental del simulador en vivo
   const [algorithmId, setAlgorithmId] = useState('AG-R');
   const [levelId, setLevelId] = useState(1);
   const [seed, setSeed] = useState(1);
@@ -240,6 +252,15 @@ export default function App() {
     }
   };
 
+  const handleSwitchTab = (nextTab) => {
+    if (nextTab === activeTab) return;
+    if (nextTab === 'benchmark' && status === 'running') {
+      stopRaf();
+      setStatus('paused');
+    }
+    setActiveTab(nextTab);
+  };
+
   const activeSnapshot = runData ? runData.history[genIndex] : null;
   const activeCumulativeFeasible = runData ? runData.cumulativeFeasible[genIndex] : 0;
   const maxGen = runData ? runData.history.length - 1 : customParams.T;
@@ -290,104 +311,164 @@ export default function App() {
           </div>
         </header>
 
-        {/* Disposición Principal: Configuración (Izquierda) + Métricas y Lienzo 2D (Derecha) */}
-        <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Columna de Controles */}
-          <div className="lg:col-span-4">
-            <ControlsPanel
-              algorithmId={algorithmId}
-              onSelectAlgorithm={handleSelectAlgorithm}
-              levelId={levelId}
-              onSelectLevel={handleSelectLevel}
-              seed={seed}
-              onChangeSeed={handleChangeSeed}
-              customParams={customParams}
-              onChangeCustomParam={handleChangeCustomParam}
-              onResetCustomParams={handleResetCustomParams}
-              status={status}
-              currentGen={activeSnapshot ? activeSnapshot.gen : 0}
-              maxGen={maxGen}
-              speedGenPerSec={speedGenPerSec}
-              onChangeSpeed={setSpeedGenPerSec}
-              onRun={handleRun}
-              onTogglePause={handleTogglePause}
-              onNextStep={handleNextStep}
-              onReset={resetPlayback}
-            />
+        {/* Barra Superior de Pestañas: Simulador en Vivo vs. Experimentos y Gráficas */}
+        <nav
+          aria-label="Vistas principales del sistema"
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4"
+        >
+          <div className="inline-flex rounded-2xl border border-slate-800 bg-slate-900/90 p-1.5 shadow-lg">
+            <button
+              type="button"
+              onClick={() => handleSwitchTab('simulator')}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                activeTab === 'simulator'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/60'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+              }`}
+            >
+              <Activity className="w-4 h-4" />
+              Simulador en Vivo
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSwitchTab('benchmark')}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+                activeTab === 'benchmark'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/60'
+                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/60'
+              }`}
+            >
+              <FlaskConical className="w-4 h-4" />
+              Experimentos y Gráficas
+              <span
+                className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
+                  activeTab === 'benchmark'
+                    ? 'bg-emerald-950/50 text-emerald-100'
+                    : 'bg-slate-800 text-slate-300'
+                }`}
+              >
+                270 corridas · IEEE
+              </span>
+            </button>
           </div>
 
-          {/* Columna de Métricas Separadas + Plano Cartesiano 2D */}
-          <div className="lg:col-span-8 space-y-5">
-            <MetricsPanel
-              algorithmId={algorithmId}
-              tAlgMs={runData ? runData.tAlgMs : null}
-              tAnimMs={tAnimMs}
-              snapshot={activeSnapshot}
-              maxGen={maxGen}
-              populationSize={customParams.N}
-              cumulativeFeasibleCount={activeCumulativeFeasible}
-            />
+          <div className="text-xs text-slate-400 font-mono">
+            {activeTab === 'simulator'
+              ? 'Modo interactivo paso a paso (Plano 2D Calibre × °Brix)'
+              : 'Protocolo estadístico completo (Semillas 1–30 · Tablas III/IV · Figs. 3–5)'}
+          </div>
+        </nav>
 
-            <ScatterCanvas
-              snapshot={activeSnapshot}
-              thresholds={thresholds}
-              algorithmId={algorithmId}
-              status={status}
-            />
-
-            {/* Resumen cromosómico de la mejor solución hasta la generación actual */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2.5">
-                {currentLeader ? (
-                  currentLeader.feasible ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-                  )
-                ) : (
-                  <Cpu className="w-4 h-4 text-slate-500 shrink-0" />
-                )}
-
-                <div>
-                  <span className="font-semibold text-slate-200">
-                    {currentLeader
-                      ? `Mejor vector cromosómico (${ALGORITHMS[algorithmId].shortName}, gen. ${activeSnapshot.gen}): `
-                      : 'Dominio continuo del cromosoma g = [x_tam, x_brix, x_def]: '}
-                  </span>
-                  {currentLeader ? (
-                    <span className="font-mono text-emerald-300">
-                      g* = [{currentLeader.genes[0].toFixed(2)} mm,{' '}
-                      {currentLeader.genes[1].toFixed(2)} °Brix,{' '}
-                      {currentLeader.genes[2].toFixed(2)} %]
-                    </span>
-                  ) : (
-                    <span className="font-mono text-slate-400">
-                      [{GENE_BOUNDS.tam.min}, {GENE_BOUNDS.tam.max}] mm × [
-                      {GENE_BOUNDS.brix.min}, {GENE_BOUNDS.brix.max}] °Brix × [
-                      {GENE_BOUNDS.def.min}, {GENE_BOUNDS.def.max}] %
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {currentLeader && (
-                <div className="font-mono text-[11px] flex items-center gap-3 text-slate-300">
-                  <span>Q = {currentLeader.Q.toFixed(2)}</span>
-                  <span>C = {currentLeader.C.toFixed(2)}</span>
-                  <span
-                    className={
-                      currentLeader.feasible
-                        ? 'text-emerald-400 font-semibold'
-                        : 'text-red-400 font-semibold'
-                    }
-                  >
-                    {currentLeader.feasible ? 'FACTIBLE (V = 0)' : `INVIABLE (V = ${currentLeader.V.toFixed(2)})`}
-                  </span>
-                </div>
-              )}
+        {activeTab === 'simulator' ? (
+          /* Disposición Principal: Configuración (Izquierda) + Métricas y Lienzo 2D (Derecha) */
+          <main className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Columna de Controles */}
+            <div className="lg:col-span-4">
+              <ControlsPanel
+                algorithmId={algorithmId}
+                onSelectAlgorithm={handleSelectAlgorithm}
+                levelId={levelId}
+                onSelectLevel={handleSelectLevel}
+                seed={seed}
+                onChangeSeed={handleChangeSeed}
+                customParams={customParams}
+                onChangeCustomParam={handleChangeCustomParam}
+                onResetCustomParams={handleResetCustomParams}
+                status={status}
+                currentGen={activeSnapshot ? activeSnapshot.gen : 0}
+                maxGen={maxGen}
+                speedGenPerSec={speedGenPerSec}
+                onChangeSpeed={setSpeedGenPerSec}
+                onRun={handleRun}
+                onTogglePause={handleTogglePause}
+                onNextStep={handleNextStep}
+                onReset={resetPlayback}
+              />
             </div>
-          </div>
-        </main>
+
+            {/* Columna de Métricas Separadas + Plano Cartesiano 2D */}
+            <div className="lg:col-span-8 space-y-5">
+              <MetricsPanel
+                algorithmId={algorithmId}
+                tAlgMs={runData ? runData.tAlgMs : null}
+                tAnimMs={tAnimMs}
+                snapshot={activeSnapshot}
+                maxGen={maxGen}
+                populationSize={customParams.N}
+                cumulativeFeasibleCount={activeCumulativeFeasible}
+              />
+
+              <ScatterCanvas
+                snapshot={activeSnapshot}
+                thresholds={thresholds}
+                algorithmId={algorithmId}
+                status={status}
+              />
+
+              {/* Resumen cromosómico de la mejor solución hasta la generación actual */}
+              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2.5">
+                  {currentLeader ? (
+                    currentLeader.feasible ? (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                    )
+                  ) : (
+                    <Cpu className="w-4 h-4 text-slate-500 shrink-0" />
+                  )}
+
+                  <div>
+                    <span className="font-semibold text-slate-200">
+                      {currentLeader
+                        ? `Mejor vector cromosómico (${ALGORITHMS[algorithmId].shortName}, gen. ${activeSnapshot.gen}): `
+                        : 'Dominio continuo del cromosoma g = [x_tam, x_brix, x_def]: '}
+                    </span>
+                    {currentLeader ? (
+                      <span className="font-mono text-emerald-300">
+                        g* = [{currentLeader.genes[0].toFixed(2)} mm,{' '}
+                        {currentLeader.genes[1].toFixed(2)} °Brix,{' '}
+                        {currentLeader.genes[2].toFixed(2)} %]
+                      </span>
+                    ) : (
+                      <span className="font-mono text-slate-400">
+                        [{GENE_BOUNDS.tam.min}, {GENE_BOUNDS.tam.max}] mm × [
+                        {GENE_BOUNDS.brix.min}, {GENE_BOUNDS.brix.max}] °Brix × [
+                        {GENE_BOUNDS.def.min}, {GENE_BOUNDS.def.max}] %
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {currentLeader && (
+                  <div className="font-mono text-[11px] flex items-center gap-3 text-slate-300">
+                    <span>Q = {currentLeader.Q.toFixed(2)}</span>
+                    <span>C = {currentLeader.C.toFixed(2)}</span>
+                    <span
+                      className={
+                        currentLeader.feasible
+                          ? 'text-emerald-400 font-semibold'
+                          : 'text-red-400 font-semibold'
+                      }
+                    >
+                      {currentLeader.feasible
+                        ? 'FACTIBLE (V = 0)'
+                        : `INVIABLE (V = ${currentLeader.V.toFixed(2)})`}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </main>
+        ) : (
+          <main>
+            <BenchmarkView
+              benchmarkBundle={benchmarkBundle}
+              onSaveBenchmarkBundle={setBenchmarkBundle}
+            />
+          </main>
+        )}
       </div>
     </div>
   );

@@ -7,4 +7,13 @@
   - `src/components/ScatterCanvas.jsx`: plano cartesiano 2D en Canvas HTML5 de alta densidad (`devicePixelRatio`) con Eje X = Calibre (`20–80 mm`) y Eje Y = Azúcares (`5–16 °Brix`), ejes graduados, líneas punteadas en `tau_tam` y `tau_brix`, sombreado verde suave en la zona factible y jerarquía cromática por capas (**Rojo** inviable `V > 0`, **Amarillo** factible `V === 0`, **Verde brillante con halo blanco** mejor factible). Incluye tooltip flotante al pasar el cursor y tarjeta de inspección fijable por clic con los 3 genes, `Q`, `V` y explicación explícita cuando falla por el 3.er gen (`x_def > tau_def`).
   - `src/components/MetricsPanel.jsx`: tarjetas diferenciadas mostrando Tiempo de búsqueda aislado (`t_alg` en ms), Tiempo de animación visual (`t_anim` en ms), generación/bloque actual, Mejor `Q`, Costo `C = 100 - Q`, Violación `V`, Estados únicos evaluados y porcentaje de individuos factibles.
   - `src/App.jsx`: controlador desacoplado que ejecuta primero la búsqueda síncrona pura en `src/engine/` antes de iniciar el ciclo `requestAnimationFrame` de reproducción visual.
-- **Siguiente paso:** Implementar Módulo 3 (Vista de Experimentos de las 270 corridas en vivo `BenchmarkView` con Tablas III y IV y exportación de gráficas PNG Figs. 3, 4 y 5 para el artículo IEEE).
+- **Módulo 3 completado y verificado (`npm run build` y `npm run benchmark` exitosos):**
+  - Navegación superior por pestañas en `src/App.jsx` alternando entre **"Simulador en Vivo"** y **"Experimentos y Gráficas"** (pausando automáticamente la animación activa al cambiar de vista para aislar el cronometrado de `t_alg`).
+  - `src/components/BenchmarkView.jsx`: ejecuta las 270 corridas reproducibles (`3 niveles × 3 algoritmos × 30 semillas`, `seed = 1..30`) y las 3 pruebas de verificación obligatorias directamente en el navegador mediante `src/engine/benchmark.js`.
+  - Presentación completa de las **Tablas III y IV** con media y desviación estándar muestral (`μ ± σ`) y botones para copiarlas al portapapeles en formato **Markdown** o **Texto tabulado (TSV)**.
+  - Renderizado en Canvas HTML5 de alta resolución (`1600×1040 px`, fondo blanco `#FFFFFF` y tipografía académica serif estilo IEEE) de las **3 gráficas de escalabilidad** solicitadas:
+    - **Fig. 3:** Tiempo medio de búsqueda (`t_alg` en ms) por nivel y algoritmo.
+    - **Fig. 4:** Estados únicos evaluados por nivel y algoritmo.
+    - **Fig. 5:** Costo `C = 100 - Q` de la mejor solución por nivel y algoritmo.
+  - Selector entre **Barras Agrupadas (±σ)** y **Curvas con Marcadores (±σ)**, opción para incluir/omitir encabezado dentro del archivo y botón **"Descargar PNG"** debajo de cada figura para inserción directa en el artículo IEEE.
+- **Estado general:** Todos los módulos del simulador y banco experimental IEEE están completos y verificados.
