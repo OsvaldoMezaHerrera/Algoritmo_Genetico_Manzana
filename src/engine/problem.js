@@ -192,6 +192,17 @@ export function getDiscretizedKey(genes) {
 }
 
 /**
+ * Normaliza un parámetro numérico asegurando finitud y acotamiento a [min, max].
+ */
+function sanitizeNumber(val, fallback, min, max, integer = false) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  const num = Number(val);
+  if (!Number.isFinite(num)) return fallback;
+  const clamped = clamp(num, min, max);
+  return integer ? Math.trunc(clamped) : clamped;
+}
+
+/**
  * Normaliza la configuración de un nivel permitiendo sobreescribir parámetros desde la GUI o CLI.
  * @param {number|object} config Nivel numérico (1, 2, 3) u objeto de configuración
  */
@@ -210,8 +221,35 @@ export function resolveConfig(config = 1) {
 
   const levelId = config.level ?? config.id ?? 1;
   const base = LEVELS[levelId] ?? LEVELS[1];
-  const N = config.N ?? base.N;
-  const T = config.T ?? base.T;
+  const N = sanitizeNumber(config.N ?? base.N, base.N, 2, 1000, true);
+  const T = sanitizeNumber(config.T ?? base.T, base.T, 1, 1000, true);
+  const tauTam = sanitizeNumber(
+    config.tauTam ?? base.tauTam,
+    base.tauTam,
+    GENE_BOUNDS.tam.min,
+    GENE_BOUNDS.tam.max
+  );
+  const tauBrix = sanitizeNumber(
+    config.tauBrix ?? base.tauBrix,
+    base.tauBrix,
+    GENE_BOUNDS.brix.min,
+    GENE_BOUNDS.brix.max
+  );
+  const tauDef = sanitizeNumber(
+    config.tauDef ?? base.tauDef,
+    base.tauDef,
+    GENE_BOUNDS.def.min,
+    GENE_BOUNDS.def.max
+  );
+  const pc = sanitizeNumber(config.pc ?? DEFAULT_GA_PARAMS.pc, DEFAULT_GA_PARAMS.pc, 0, 1);
+  const pm = sanitizeNumber(config.pm ?? DEFAULT_GA_PARAMS.pm, DEFAULT_GA_PARAMS.pm, 0, 1);
+  const elitismCount = sanitizeNumber(
+    config.elitismCount ?? DEFAULT_GA_PARAMS.elitismCount,
+    DEFAULT_GA_PARAMS.elitismCount,
+    0,
+    N,
+    true
+  );
 
   return {
     ...DEFAULT_GA_PARAMS,
@@ -220,6 +258,12 @@ export function resolveConfig(config = 1) {
     level: levelId,
     N,
     T,
+    tauTam,
+    tauBrix,
+    tauDef,
+    pc,
+    pm,
+    elitismCount,
     maxEvaluations: N * (T + 1),
   };
 }

@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { Crosshair, Pin, X, AlertTriangle, CheckCircle2, Award } from 'lucide-react';
 import { GENE_BOUNDS } from '../engine/problem.js';
+import TermTooltip from './TermTooltip.jsx';
 
 const X_MIN = GENE_BOUNDS.tam.min; // 20 mm
 const X_MAX = GENE_BOUNDS.tam.max; // 80 mm
@@ -513,8 +514,14 @@ export default function ScatterCanvas({
           <p className="text-xs text-slate-400 mt-0.5">
             Pase el cursor o haga clic sobre cualquier individuo para inspeccionar sus 3 genes (
             <code className="text-slate-300">x_tam, x_brix, x_def</code>), calidad{' '}
-            <code className="text-slate-300">Q</code> y violación{' '}
-            <code className="text-slate-300">V</code>.
+            <TermTooltip term="Q" className="font-mono text-slate-300">
+              Q(g)
+            </TermTooltip>{' '}
+            y violación{' '}
+            <TermTooltip term="V" className="font-mono text-slate-300">
+              V(g)
+            </TermTooltip>
+            .
           </p>
         </div>
 
@@ -698,14 +705,18 @@ export default function ScatterCanvas({
               </div>
 
               <div className="rounded-lg bg-slate-900 border border-slate-800 p-2">
-                <div className="text-[10px] text-slate-400">Calidad Q(g)</div>
+                <div className="text-[10px] text-slate-400">
+                  Calidad <TermTooltip term="Q">Q(g)</TermTooltip>
+                </div>
                 <div className="font-bold text-emerald-400 mt-0.5">
                   {inspectedInd.Q.toFixed(2)}
                 </div>
               </div>
 
               <div className="rounded-lg bg-slate-900 border border-slate-800 p-2">
-                <div className="text-[10px] text-slate-400">Violación V(g)</div>
+                <div className="text-[10px] text-slate-400">
+                  Violación <TermTooltip term="V">V(g)</TermTooltip>
+                </div>
                 <div
                   className={`font-bold mt-0.5 ${
                     inspectedInd.V === 0 ? 'text-yellow-300' : 'text-red-400'

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T23:50:19.636Z",
+  "generatedAt": "2026-12-06T00:49:51.680Z",
   "verification": {
     "allPassed": true,
     "checks": [
@@ -48,7 +48,7 @@
       30
     ],
     "seedsCount": 30,
-    "totalBenchMs": 269.596548
+    "totalBenchMs": 247.28335499999997
   },
   "cells": [
     {
@@ -61,10 +61,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 0.3246269000000017,
-          "std": 0.1507732590200989,
-          "min": 0.20225599999997712,
-          "max": 0.6823230000000109,
+          "mean": 0.2852099666666675,
+          "std": 0.09933913152619256,
+          "min": 0.1972860000000054,
+          "max": 0.5734149999999971,
           "n": 30
         },
         "uniqueStates": {
@@ -382,10 +382,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 0.5932783999999979,
-          "std": 0.16479233096036489,
-          "min": 0.485588000000007,
-          "max": 1.163205999999974,
+          "mean": 0.5377458666666665,
+          "std": 0.07595108526601096,
+          "min": 0.4791570000000007,
+          "max": 0.7419849999999997,
           "n": 30
         },
         "uniqueStates": {
@@ -703,10 +703,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 0.7000564333333339,
-          "std": 0.11160741461887348,
-          "min": 0.6123249999999985,
-          "max": 0.9752239999999972,
+          "mean": 0.6739993000000007,
+          "std": 0.09663628906017227,
+          "min": 0.6104540000000043,
+          "max": 0.996138000000002,
           "n": 30
         },
         "uniqueStates": {
@@ -1024,10 +1024,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 0.5649355333333347,
-          "std": 0.1758583983449911,
-          "min": 0.41538500000001477,
-          "max": 1.0936490000000276,
+          "mean": 0.5043415666666694,
+          "std": 0.13856332137695085,
+          "min": 0.4055050000000051,
+          "max": 1.0983429999999998,
           "n": 30
         },
         "uniqueStates": {
@@ -1425,10 +1425,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 0.9052178000000007,
-          "std": 0.15177739179637453,
-          "min": 0.7724620000000186,
-          "max": 1.260627999999997,
+          "mean": 0.8299182333333344,
+          "std": 0.08571775718608567,
+          "min": 0.7507610000000113,
+          "max": 0.9996720000000039,
           "n": 30
         },
         "uniqueStates": {
@@ -1826,10 +1826,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 1.194451,
-          "std": 0.15345115231688414,
-          "min": 1.0673500000000047,
-          "max": 1.7143070000000193,
+          "mean": 1.121279100000002,
+          "std": 0.09703769056308502,
+          "min": 1.033506000000017,
+          "max": 1.3830150000000003,
           "n": 30
         },
         "uniqueStates": {
@@ -2227,10 +2227,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 1.0013434333333302,
-          "std": 0.3864689204126857,
-          "min": 0.650244999999984,
-          "max": 2.4692249999999945,
+          "mean": 0.9013727333333331,
+          "std": 0.31513158767201477,
+          "min": 0.6427759999999978,
+          "max": 1.6104349999999954,
           "n": 30
         },
         "uniqueStates": {
@@ -2708,10 +2708,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 1.4930820666666724,
-          "std": 0.23997660369651963,
-          "min": 1.274370000000033,
-          "max": 2.017965000000004,
+          "mean": 1.3604115666666663,
+          "std": 0.12882176024357833,
+          "min": 1.2451819999999998,
+          "max": 1.802521000000013,
           "n": 30
         },
         "uniqueStates": {
@@ -3189,10 +3189,10 @@
       "validRunsPct": 100,
       "tableIII": {
         "tAlgMs": {
-          "mean": 1.927222766666667,
-          "std": 0.2408106882770389,
-          "min": 1.7270780000000059,
-          "max": 2.667519000000027,
+          "mean": 1.772885066666667,
+          "std": 0.09690184921652929,
+          "min": 1.6951080000000047,
+          "max": 1.997165999999993,
           "n": 30
         },
         "uniqueStates": {
@@ -3667,7 +3667,7 @@
       "algorithm": "BA",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 0.4946350000000024,
+      "tAlgMs": 0.4083920000000063,
       "uniqueStates": 1235,
       "evaluations": 1240,
       "bestGenes": [
@@ -3690,7 +3690,7 @@
       "algorithm": "BA",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 0.43413900000000183,
+      "tAlgMs": 0.3703840000000014,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -3713,7 +3713,7 @@
       "algorithm": "BA",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 0.361582999999996,
+      "tAlgMs": 0.36219799999999225,
       "uniqueStates": 1237,
       "evaluations": 1240,
       "bestGenes": [
@@ -3736,7 +3736,7 @@
       "algorithm": "BA",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.37259699999999896,
+      "tAlgMs": 0.35778200000000027,
       "uniqueStates": 1236,
       "evaluations": 1240,
       "bestGenes": [
@@ -3759,7 +3759,7 @@
       "algorithm": "BA",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.3634349999999955,
+      "tAlgMs": 0.3834109999999953,
       "uniqueStates": 1240,
       "evaluations": 1240,
       "bestGenes": [
@@ -3782,7 +3782,7 @@
       "algorithm": "BA",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 0.6823230000000109,
+      "tAlgMs": 0.5734149999999971,
       "uniqueStates": 1238,
       "evaluations": 1240,
       "bestGenes": [
@@ -3805,7 +3805,7 @@
       "algorithm": "BA",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.6395100000000014,
+      "tAlgMs": 0.36368700000001297,
       "uniqueStates": 1233,
       "evaluations": 1240,
       "bestGenes": [
@@ -3828,7 +3828,7 @@
       "algorithm": "BA",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 0.5109230000000053,
+      "tAlgMs": 0.35692299999999477,
       "uniqueStates": 1233,
       "evaluations": 1240,
       "bestGenes": [
@@ -3851,7 +3851,7 @@
       "algorithm": "BA",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 0.5504049999999978,
+      "tAlgMs": 0.3587479999999914,
       "uniqueStates": 1236,
       "evaluations": 1240,
       "bestGenes": [
@@ -3874,7 +3874,7 @@
       "algorithm": "BA",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 0.5146360000000101,
+      "tAlgMs": 0.44295600000000945,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -3897,7 +3897,7 @@
       "algorithm": "BA",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 0.22446300000000008,
+      "tAlgMs": 0.20880999999999972,
       "uniqueStates": 1237,
       "evaluations": 1240,
       "bestGenes": [
@@ -3920,7 +3920,7 @@
       "algorithm": "BA",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.298404000000005,
+      "tAlgMs": 0.2489399999999904,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -3943,7 +3943,7 @@
       "algorithm": "BA",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.5396010000000047,
+      "tAlgMs": 0.4145600000000087,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -3966,7 +3966,7 @@
       "algorithm": "BA",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 0.21220900000000142,
+      "tAlgMs": 0.22317099999999357,
       "uniqueStates": 1236,
       "evaluations": 1240,
       "bestGenes": [
@@ -3989,7 +3989,7 @@
       "algorithm": "BA",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 0.22616500000000883,
+      "tAlgMs": 0.21969299999999237,
       "uniqueStates": 1235,
       "evaluations": 1240,
       "bestGenes": [
@@ -4012,7 +4012,7 @@
       "algorithm": "BA",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 0.22272099999999284,
+      "tAlgMs": 0.24051000000000045,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -4035,7 +4035,7 @@
       "algorithm": "BA",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 0.205765999999997,
+      "tAlgMs": 0.20224100000000078,
       "uniqueStates": 1237,
       "evaluations": 1240,
       "bestGenes": [
@@ -4058,7 +4058,7 @@
       "algorithm": "BA",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 0.20694100000000049,
+      "tAlgMs": 0.2036939999999987,
       "uniqueStates": 1236,
       "evaluations": 1240,
       "bestGenes": [
@@ -4081,7 +4081,7 @@
       "algorithm": "BA",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 0.20618600000000242,
+      "tAlgMs": 0.19959599999999966,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -4104,7 +4104,7 @@
       "algorithm": "BA",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.21743299999999977,
+      "tAlgMs": 0.20240100000000893,
       "uniqueStates": 1237,
       "evaluations": 1240,
       "bestGenes": [
@@ -4127,7 +4127,7 @@
       "algorithm": "BA",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.20782900000000382,
+      "tAlgMs": 0.20732399999999984,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -4150,7 +4150,7 @@
       "algorithm": "BA",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 0.3675000000000068,
+      "tAlgMs": 0.339178000000004,
       "uniqueStates": 1238,
       "evaluations": 1240,
       "bestGenes": [
@@ -4173,7 +4173,7 @@
       "algorithm": "BA",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.20606200000000285,
+      "tAlgMs": 0.1972860000000054,
       "uniqueStates": 1235,
       "evaluations": 1240,
       "bestGenes": [
@@ -4196,7 +4196,7 @@
       "algorithm": "BA",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.22046900000000846,
+      "tAlgMs": 0.2017060000000015,
       "uniqueStates": 1240,
       "evaluations": 1240,
       "bestGenes": [
@@ -4219,7 +4219,7 @@
       "algorithm": "BA",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.22288199999999847,
+      "tAlgMs": 0.2056520000000006,
       "uniqueStates": 1238,
       "evaluations": 1240,
       "bestGenes": [
@@ -4242,7 +4242,7 @@
       "algorithm": "BA",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.20695600000001946,
+      "tAlgMs": 0.20368700000000217,
       "uniqueStates": 1239,
       "evaluations": 1240,
       "bestGenes": [
@@ -4265,7 +4265,7 @@
       "algorithm": "BA",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.203345000000013,
+      "tAlgMs": 0.21586300000001302,
       "uniqueStates": 1238,
       "evaluations": 1240,
       "bestGenes": [
@@ -4288,7 +4288,7 @@
       "algorithm": "BA",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 0.20709500000000958,
+      "tAlgMs": 0.205631000000011,
       "uniqueStates": 1233,
       "evaluations": 1240,
       "bestGenes": [
@@ -4311,7 +4311,7 @@
       "algorithm": "BA",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 0.20225599999997712,
+      "tAlgMs": 0.2218119999999999,
       "uniqueStates": 1234,
       "evaluations": 1240,
       "bestGenes": [
@@ -4334,7 +4334,7 @@
       "algorithm": "BA",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.21033799999997882,
+      "tAlgMs": 0.21664799999999218,
       "uniqueStates": 1238,
       "evaluations": 1240,
       "bestGenes": [
@@ -4357,7 +4357,7 @@
       "algorithm": "AG-E",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 0.5014879999999948,
+      "tAlgMs": 0.7419849999999997,
       "uniqueStates": 232,
       "evaluations": 1240,
       "bestGenes": [
@@ -4380,7 +4380,7 @@
       "algorithm": "AG-E",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 0.4950070000000153,
+      "tAlgMs": 0.4960880000000003,
       "uniqueStates": 236,
       "evaluations": 1240,
       "bestGenes": [
@@ -4403,7 +4403,7 @@
       "algorithm": "AG-E",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 0.5123410000000206,
+      "tAlgMs": 0.4877090000000095,
       "uniqueStates": 235,
       "evaluations": 1240,
       "bestGenes": [
@@ -4426,7 +4426,7 @@
       "algorithm": "AG-E",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.836022000000014,
+      "tAlgMs": 0.49968599999999697,
       "uniqueStates": 265,
       "evaluations": 1240,
       "bestGenes": [
@@ -4449,7 +4449,7 @@
       "algorithm": "AG-E",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.694704999999999,
+      "tAlgMs": 0.493354999999994,
       "uniqueStates": 261,
       "evaluations": 1240,
       "bestGenes": [
@@ -4472,7 +4472,7 @@
       "algorithm": "AG-E",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 0.6512299999999982,
+      "tAlgMs": 0.49362800000000107,
       "uniqueStates": 242,
       "evaluations": 1240,
       "bestGenes": [
@@ -4495,7 +4495,7 @@
       "algorithm": "AG-E",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.5479539999999758,
+      "tAlgMs": 0.4791570000000007,
       "uniqueStates": 235,
       "evaluations": 1240,
       "bestGenes": [
@@ -4518,7 +4518,7 @@
       "algorithm": "AG-E",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 1.163205999999974,
+      "tAlgMs": 0.6543860000000024,
       "uniqueStates": 255,
       "evaluations": 1240,
       "bestGenes": [
@@ -4541,7 +4541,7 @@
       "algorithm": "AG-E",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 0.5217519999999922,
+      "tAlgMs": 0.5266309999999947,
       "uniqueStates": 274,
       "evaluations": 1240,
       "bestGenes": [
@@ -4564,7 +4564,7 @@
       "algorithm": "AG-E",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 0.5119609999999852,
+      "tAlgMs": 0.5113110000000063,
       "uniqueStates": 260,
       "evaluations": 1240,
       "bestGenes": [
@@ -4587,7 +4587,7 @@
       "algorithm": "AG-E",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 0.5034359999999936,
+      "tAlgMs": 0.4943200000000161,
       "uniqueStates": 236,
       "evaluations": 1240,
       "bestGenes": [
@@ -4610,7 +4610,7 @@
       "algorithm": "AG-E",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.485588000000007,
+      "tAlgMs": 0.5114899999999807,
       "uniqueStates": 280,
       "evaluations": 1240,
       "bestGenes": [
@@ -4633,7 +4633,7 @@
       "algorithm": "AG-E",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.5229889999999955,
+      "tAlgMs": 0.4971180000000004,
       "uniqueStates": 214,
       "evaluations": 1240,
       "bestGenes": [
@@ -4656,7 +4656,7 @@
       "algorithm": "AG-E",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 0.5078809999999976,
+      "tAlgMs": 0.47919100000001436,
       "uniqueStates": 237,
       "evaluations": 1240,
       "bestGenes": [
@@ -4679,7 +4679,7 @@
       "algorithm": "AG-E",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 0.7822710000000086,
+      "tAlgMs": 0.677962000000008,
       "uniqueStates": 269,
       "evaluations": 1240,
       "bestGenes": [
@@ -4702,7 +4702,7 @@
       "algorithm": "AG-E",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 0.4966959999999858,
+      "tAlgMs": 0.5048869999999965,
       "uniqueStates": 249,
       "evaluations": 1240,
       "bestGenes": [
@@ -4725,7 +4725,7 @@
       "algorithm": "AG-E",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 0.49110100000001466,
+      "tAlgMs": 0.503374000000008,
       "uniqueStates": 290,
       "evaluations": 1240,
       "bestGenes": [
@@ -4748,7 +4748,7 @@
       "algorithm": "AG-E",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 0.4985059999999919,
+      "tAlgMs": 0.531645999999995,
       "uniqueStates": 288,
       "evaluations": 1240,
       "bestGenes": [
@@ -4771,7 +4771,7 @@
       "algorithm": "AG-E",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 0.494103999999993,
+      "tAlgMs": 0.5102570000000242,
       "uniqueStates": 239,
       "evaluations": 1240,
       "bestGenes": [
@@ -4794,7 +4794,7 @@
       "algorithm": "AG-E",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.7763009999999895,
+      "tAlgMs": 0.49083899999999403,
       "uniqueStates": 243,
       "evaluations": 1240,
       "bestGenes": [
@@ -4817,7 +4817,7 @@
       "algorithm": "AG-E",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.6595719999999972,
+      "tAlgMs": 0.4985109999999793,
       "uniqueStates": 228,
       "evaluations": 1240,
       "bestGenes": [
@@ -4840,7 +4840,7 @@
       "algorithm": "AG-E",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 0.9737549999999828,
+      "tAlgMs": 0.6757939999999962,
       "uniqueStates": 246,
       "evaluations": 1240,
       "bestGenes": [
@@ -4863,7 +4863,7 @@
       "algorithm": "AG-E",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.5082700000000102,
+      "tAlgMs": 0.5352219999999761,
       "uniqueStates": 242,
       "evaluations": 1240,
       "bestGenes": [
@@ -4886,7 +4886,7 @@
       "algorithm": "AG-E",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.518999000000008,
+      "tAlgMs": 0.505045999999993,
       "uniqueStates": 278,
       "evaluations": 1240,
       "bestGenes": [
@@ -4909,7 +4909,7 @@
       "algorithm": "AG-E",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.49696199999999635,
+      "tAlgMs": 0.4980030000000113,
       "uniqueStates": 285,
       "evaluations": 1240,
       "bestGenes": [
@@ -4932,7 +4932,7 @@
       "algorithm": "AG-E",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.50108800000001,
+      "tAlgMs": 0.5066410000000019,
       "uniqueStates": 322,
       "evaluations": 1240,
       "bestGenes": [
@@ -4955,7 +4955,7 @@
       "algorithm": "AG-E",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.4866119999999796,
+      "tAlgMs": 0.49271300000000906,
       "uniqueStates": 299,
       "evaluations": 1240,
       "bestGenes": [
@@ -4978,7 +4978,7 @@
       "algorithm": "AG-E",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 0.5114930000000015,
+      "tAlgMs": 0.5862720000000081,
       "uniqueStates": 232,
       "evaluations": 1240,
       "bestGenes": [
@@ -5001,7 +5001,7 @@
       "algorithm": "AG-E",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 0.6557129999999916,
+      "tAlgMs": 0.7291229999999871,
       "uniqueStates": 269,
       "evaluations": 1240,
       "bestGenes": [
@@ -5024,7 +5024,7 @@
       "algorithm": "AG-E",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.4913490000000138,
+      "tAlgMs": 0.5200309999999888,
       "uniqueStates": 291,
       "evaluations": 1240,
       "bestGenes": [
@@ -5047,7 +5047,7 @@
       "algorithm": "AG-R",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 0.6317599999999857,
+      "tAlgMs": 0.6301770000000033,
       "uniqueStates": 197,
       "evaluations": 1180,
       "bestGenes": [
@@ -5070,7 +5070,7 @@
       "algorithm": "AG-R",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 0.6259090000000072,
+      "tAlgMs": 0.6153869999999984,
       "uniqueStates": 244,
       "evaluations": 1180,
       "bestGenes": [
@@ -5093,7 +5093,7 @@
       "algorithm": "AG-R",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 0.6169350000000122,
+      "tAlgMs": 0.616613000000001,
       "uniqueStates": 211,
       "evaluations": 1180,
       "bestGenes": [
@@ -5116,7 +5116,7 @@
       "algorithm": "AG-R",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.623753000000022,
+      "tAlgMs": 0.6387880000000052,
       "uniqueStates": 221,
       "evaluations": 1180,
       "bestGenes": [
@@ -5139,7 +5139,7 @@
       "algorithm": "AG-R",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.9752239999999972,
+      "tAlgMs": 0.996138000000002,
       "uniqueStates": 251,
       "evaluations": 1180,
       "bestGenes": [
@@ -5162,7 +5162,7 @@
       "algorithm": "AG-R",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 0.7947440000000086,
+      "tAlgMs": 0.6261259999999993,
       "uniqueStates": 218,
       "evaluations": 1180,
       "bestGenes": [
@@ -5185,7 +5185,7 @@
       "algorithm": "AG-R",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.6465999999999781,
+      "tAlgMs": 0.6240980000000036,
       "uniqueStates": 228,
       "evaluations": 1180,
       "bestGenes": [
@@ -5208,7 +5208,7 @@
       "algorithm": "AG-R",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 0.903835000000015,
+      "tAlgMs": 0.8096700000000112,
       "uniqueStates": 222,
       "evaluations": 1180,
       "bestGenes": [
@@ -5231,7 +5231,7 @@
       "algorithm": "AG-R",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 0.6783020000000022,
+      "tAlgMs": 0.6409370000000081,
       "uniqueStates": 223,
       "evaluations": 1180,
       "bestGenes": [
@@ -5254,7 +5254,7 @@
       "algorithm": "AG-R",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 0.6147029999999916,
+      "tAlgMs": 0.6188760000000002,
       "uniqueStates": 208,
       "evaluations": 1180,
       "bestGenes": [
@@ -5277,7 +5277,7 @@
       "algorithm": "AG-R",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 0.8269190000000037,
+      "tAlgMs": 0.6172719999999856,
       "uniqueStates": 224,
       "evaluations": 1180,
       "bestGenes": [
@@ -5300,7 +5300,7 @@
       "algorithm": "AG-R",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.6269619999999918,
+      "tAlgMs": 0.8682550000000049,
       "uniqueStates": 261,
       "evaluations": 1180,
       "bestGenes": [
@@ -5323,7 +5323,7 @@
       "algorithm": "AG-R",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.6269139999999993,
+      "tAlgMs": 0.6145689999999888,
       "uniqueStates": 207,
       "evaluations": 1180,
       "bestGenes": [
@@ -5346,7 +5346,7 @@
       "algorithm": "AG-R",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 0.6165110000000027,
+      "tAlgMs": 0.6399410000000216,
       "uniqueStates": 215,
       "evaluations": 1180,
       "bestGenes": [
@@ -5369,7 +5369,7 @@
       "algorithm": "AG-R",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 0.633119999999991,
+      "tAlgMs": 0.6401240000000143,
       "uniqueStates": 255,
       "evaluations": 1180,
       "bestGenes": [
@@ -5392,7 +5392,7 @@
       "algorithm": "AG-R",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 0.6337149999999951,
+      "tAlgMs": 0.6324869999999976,
       "uniqueStates": 259,
       "evaluations": 1180,
       "bestGenes": [
@@ -5415,7 +5415,7 @@
       "algorithm": "AG-R",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 0.6223000000000241,
+      "tAlgMs": 0.6457629999999881,
       "uniqueStates": 274,
       "evaluations": 1180,
       "bestGenes": [
@@ -5438,7 +5438,7 @@
       "algorithm": "AG-R",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 0.7874750000000006,
+      "tAlgMs": 0.821249999999992,
       "uniqueStates": 247,
       "evaluations": 1180,
       "bestGenes": [
@@ -5461,7 +5461,7 @@
       "algorithm": "AG-R",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 0.6439090000000078,
+      "tAlgMs": 0.653979000000021,
       "uniqueStates": 266,
       "evaluations": 1180,
       "bestGenes": [
@@ -5484,7 +5484,7 @@
       "algorithm": "AG-R",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.8517010000000198,
+      "tAlgMs": 0.6447859999999821,
       "uniqueStates": 233,
       "evaluations": 1180,
       "bestGenes": [
@@ -5507,7 +5507,7 @@
       "algorithm": "AG-R",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.6731169999999906,
+      "tAlgMs": 0.6203610000000026,
       "uniqueStates": 237,
       "evaluations": 1180,
       "bestGenes": [
@@ -5530,7 +5530,7 @@
       "algorithm": "AG-R",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 0.6717250000000092,
+      "tAlgMs": 0.6246599999999773,
       "uniqueStates": 248,
       "evaluations": 1180,
       "bestGenes": [
@@ -5553,7 +5553,7 @@
       "algorithm": "AG-R",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.9160649999999748,
+      "tAlgMs": 0.6149320000000102,
       "uniqueStates": 222,
       "evaluations": 1180,
       "bestGenes": [
@@ -5576,7 +5576,7 @@
       "algorithm": "AG-R",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.8795479999999998,
+      "tAlgMs": 0.7970190000000059,
       "uniqueStates": 261,
       "evaluations": 1180,
       "bestGenes": [
@@ -5599,7 +5599,7 @@
       "algorithm": "AG-R",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.6241799999999955,
+      "tAlgMs": 0.6174119999999732,
       "uniqueStates": 273,
       "evaluations": 1180,
       "bestGenes": [
@@ -5622,7 +5622,7 @@
       "algorithm": "AG-R",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.6227560000000096,
+      "tAlgMs": 0.6217100000000073,
       "uniqueStates": 254,
       "evaluations": 1180,
       "bestGenes": [
@@ -5645,7 +5645,7 @@
       "algorithm": "AG-R",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.6230339999999899,
+      "tAlgMs": 0.6668949999999825,
       "uniqueStates": 294,
       "evaluations": 1180,
       "bestGenes": [
@@ -5668,7 +5668,7 @@
       "algorithm": "AG-R",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 0.6174110000000042,
+      "tAlgMs": 0.6104540000000043,
       "uniqueStates": 236,
       "evaluations": 1180,
       "bestGenes": [
@@ -5691,7 +5691,7 @@
       "algorithm": "AG-R",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 0.6123249999999985,
+      "tAlgMs": 0.6300170000000094,
       "uniqueStates": 204,
       "evaluations": 1180,
       "bestGenes": [
@@ -5714,7 +5714,7 @@
       "algorithm": "AG-R",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.7802409999999895,
+      "tAlgMs": 0.8212830000000224,
       "uniqueStates": 288,
       "evaluations": 1180,
       "bestGenes": [
@@ -5737,7 +5737,7 @@
       "algorithm": "BA",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 0.41980599999999413,
+      "tAlgMs": 0.41517100000001506,
       "uniqueStates": 2445,
       "evaluations": 2460,
       "bestGenes": [
@@ -5760,7 +5760,7 @@
       "algorithm": "BA",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 0.4218350000000157,
+      "tAlgMs": 0.41722200000000953,
       "uniqueStates": 2438,
       "evaluations": 2460,
       "bestGenes": [
@@ -5783,7 +5783,7 @@
       "algorithm": "BA",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 0.4407399999999768,
+      "tAlgMs": 0.42034799999998995,
       "uniqueStates": 2450,
       "evaluations": 2460,
       "bestGenes": [
@@ -5806,7 +5806,7 @@
       "algorithm": "BA",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.8958600000000274,
+      "tAlgMs": 0.4324220000000025,
       "uniqueStates": 2444,
       "evaluations": 2460,
       "bestGenes": [
@@ -5829,7 +5829,7 @@
       "algorithm": "BA",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.8853729999999871,
+      "tAlgMs": 0.6096510000000137,
       "uniqueStates": 2442,
       "evaluations": 2460,
       "bestGenes": [
@@ -5852,7 +5852,7 @@
       "algorithm": "BA",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 0.5735029999999881,
+      "tAlgMs": 0.5139859999999885,
       "uniqueStates": 2441,
       "evaluations": 2460,
       "bestGenes": [
@@ -5875,7 +5875,7 @@
       "algorithm": "BA",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.5615650000000016,
+      "tAlgMs": 0.4903939999999807,
       "uniqueStates": 2442,
       "evaluations": 2460,
       "bestGenes": [
@@ -5898,7 +5898,7 @@
       "algorithm": "BA",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 0.629667000000012,
+      "tAlgMs": 0.5180409999999824,
       "uniqueStates": 2432,
       "evaluations": 2460,
       "bestGenes": [
@@ -5921,7 +5921,7 @@
       "algorithm": "BA",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 0.7630550000000085,
+      "tAlgMs": 0.6145199999999988,
       "uniqueStates": 2449,
       "evaluations": 2460,
       "bestGenes": [
@@ -5944,7 +5944,7 @@
       "algorithm": "BA",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 0.4812780000000032,
+      "tAlgMs": 0.41548200000002566,
       "uniqueStates": 2444,
       "evaluations": 2460,
       "bestGenes": [
@@ -5967,7 +5967,7 @@
       "algorithm": "BA",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 0.46202799999997524,
+      "tAlgMs": 0.4106620000000021,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -5990,7 +5990,7 @@
       "algorithm": "BA",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.43353299999998285,
+      "tAlgMs": 0.418879000000004,
       "uniqueStates": 2449,
       "evaluations": 2460,
       "bestGenes": [
@@ -6013,7 +6013,7 @@
       "algorithm": "BA",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.5952580000000012,
+      "tAlgMs": 0.6128750000000025,
       "uniqueStates": 2438,
       "evaluations": 2460,
       "bestGenes": [
@@ -6036,7 +6036,7 @@
       "algorithm": "BA",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 0.4360719999999958,
+      "tAlgMs": 0.43413900000001604,
       "uniqueStates": 2436,
       "evaluations": 2460,
       "bestGenes": [
@@ -6059,7 +6059,7 @@
       "algorithm": "BA",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 0.44675000000000864,
+      "tAlgMs": 0.531770999999992,
       "uniqueStates": 2449,
       "evaluations": 2460,
       "bestGenes": [
@@ -6082,7 +6082,7 @@
       "algorithm": "BA",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 0.47166500000000156,
+      "tAlgMs": 0.6194389999999999,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -6105,7 +6105,7 @@
       "algorithm": "BA",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 0.4560689999999852,
+      "tAlgMs": 0.47683500000002255,
       "uniqueStates": 2442,
       "evaluations": 2460,
       "bestGenes": [
@@ -6128,7 +6128,7 @@
       "algorithm": "BA",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 0.6345159999999908,
+      "tAlgMs": 0.7062999999999988,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -6151,7 +6151,7 @@
       "algorithm": "BA",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 0.41875000000001705,
+      "tAlgMs": 0.4200220000000172,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -6174,7 +6174,7 @@
       "algorithm": "BA",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.4336129999999798,
+      "tAlgMs": 0.4140950000000032,
       "uniqueStates": 2446,
       "evaluations": 2460,
       "bestGenes": [
@@ -6197,7 +6197,7 @@
       "algorithm": "BA",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.6418020000000126,
+      "tAlgMs": 0.4055050000000051,
       "uniqueStates": 2444,
       "evaluations": 2460,
       "bestGenes": [
@@ -6220,7 +6220,7 @@
       "algorithm": "BA",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 1.0936490000000276,
+      "tAlgMs": 0.5647260000000074,
       "uniqueStates": 2450,
       "evaluations": 2460,
       "bestGenes": [
@@ -6243,7 +6243,7 @@
       "algorithm": "BA",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.6569909999999766,
+      "tAlgMs": 0.47493299999999294,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -6266,7 +6266,7 @@
       "algorithm": "BA",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.5645970000000204,
+      "tAlgMs": 0.43327899999999886,
       "uniqueStates": 2453,
       "evaluations": 2460,
       "bestGenes": [
@@ -6289,7 +6289,7 @@
       "algorithm": "BA",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.5054149999999993,
+      "tAlgMs": 0.47207299999999464,
       "uniqueStates": 2443,
       "evaluations": 2460,
       "bestGenes": [
@@ -6312,7 +6312,7 @@
       "algorithm": "BA",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.8649619999999913,
+      "tAlgMs": 0.5220720000000085,
       "uniqueStates": 2445,
       "evaluations": 2460,
       "bestGenes": [
@@ -6335,7 +6335,7 @@
       "algorithm": "BA",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.41538500000001477,
+      "tAlgMs": 1.0983429999999998,
       "uniqueStates": 2449,
       "evaluations": 2460,
       "bestGenes": [
@@ -6358,7 +6358,7 @@
       "algorithm": "BA",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 0.4930140000000165,
+      "tAlgMs": 0.41418099999998503,
       "uniqueStates": 2442,
       "evaluations": 2460,
       "bestGenes": [
@@ -6381,7 +6381,7 @@
       "algorithm": "BA",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 0.42394000000001597,
+      "tAlgMs": 0.4314549999999997,
       "uniqueStates": 2442,
       "evaluations": 2460,
       "bestGenes": [
@@ -6404,7 +6404,7 @@
       "algorithm": "BA",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.42737500000001205,
+      "tAlgMs": 0.42142600000002517,
       "uniqueStates": 2447,
       "evaluations": 2460,
       "bestGenes": [
@@ -6427,7 +6427,7 @@
       "algorithm": "AG-E",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 0.8963269999999852,
+      "tAlgMs": 0.9692410000000109,
       "uniqueStates": 333,
       "evaluations": 2460,
       "bestGenes": [
@@ -6450,7 +6450,7 @@
       "algorithm": "AG-E",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 0.8801159999999868,
+      "tAlgMs": 0.8360749999999939,
       "uniqueStates": 372,
       "evaluations": 2460,
       "bestGenes": [
@@ -6473,7 +6473,7 @@
       "algorithm": "AG-E",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 0.8274859999999933,
+      "tAlgMs": 0.8079790000000173,
       "uniqueStates": 388,
       "evaluations": 2460,
       "bestGenes": [
@@ -6496,7 +6496,7 @@
       "algorithm": "AG-E",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.9443660000000023,
+      "tAlgMs": 0.9827290000000062,
       "uniqueStates": 353,
       "evaluations": 2460,
       "bestGenes": [
@@ -6519,7 +6519,7 @@
       "algorithm": "AG-E",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.8527799999999957,
+      "tAlgMs": 0.767076000000003,
       "uniqueStates": 344,
       "evaluations": 2460,
       "bestGenes": [
@@ -6542,7 +6542,7 @@
       "algorithm": "AG-E",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 1.1407859999999914,
+      "tAlgMs": 0.755012000000022,
       "uniqueStates": 376,
       "evaluations": 2460,
       "bestGenes": [
@@ -6565,7 +6565,7 @@
       "algorithm": "AG-E",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.8433100000000024,
+      "tAlgMs": 0.7551809999999932,
       "uniqueStates": 325,
       "evaluations": 2460,
       "bestGenes": [
@@ -6588,7 +6588,7 @@
       "algorithm": "AG-E",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 1.183041000000003,
+      "tAlgMs": 0.9834810000000118,
       "uniqueStates": 354,
       "evaluations": 2460,
       "bestGenes": [
@@ -6611,7 +6611,7 @@
       "algorithm": "AG-E",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 0.7729930000000138,
+      "tAlgMs": 0.7693370000000073,
       "uniqueStates": 363,
       "evaluations": 2460,
       "bestGenes": [
@@ -6634,7 +6634,7 @@
       "algorithm": "AG-E",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 0.7861279999999908,
+      "tAlgMs": 0.7865850000000023,
       "uniqueStates": 359,
       "evaluations": 2460,
       "bestGenes": [
@@ -6657,7 +6657,7 @@
       "algorithm": "AG-E",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 0.9381559999999922,
+      "tAlgMs": 0.7667749999999955,
       "uniqueStates": 369,
       "evaluations": 2460,
       "bestGenes": [
@@ -6680,7 +6680,7 @@
       "algorithm": "AG-E",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.7758780000000058,
+      "tAlgMs": 0.9009619999999927,
       "uniqueStates": 424,
       "evaluations": 2460,
       "bestGenes": [
@@ -6703,7 +6703,7 @@
       "algorithm": "AG-E",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.7777639999999906,
+      "tAlgMs": 0.7507610000000113,
       "uniqueStates": 353,
       "evaluations": 2460,
       "bestGenes": [
@@ -6726,7 +6726,7 @@
       "algorithm": "AG-E",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 0.7835790000000031,
+      "tAlgMs": 0.7680619999999863,
       "uniqueStates": 391,
       "evaluations": 2460,
       "bestGenes": [
@@ -6749,7 +6749,7 @@
       "algorithm": "AG-E",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 0.9099420000000009,
+      "tAlgMs": 0.800089000000014,
       "uniqueStates": 379,
       "evaluations": 2460,
       "bestGenes": [
@@ -6772,7 +6772,7 @@
       "algorithm": "AG-E",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 0.7981090000000108,
+      "tAlgMs": 0.8974529999999845,
       "uniqueStates": 331,
       "evaluations": 2460,
       "bestGenes": [
@@ -6795,7 +6795,7 @@
       "algorithm": "AG-E",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 1.2201200000000085,
+      "tAlgMs": 0.7988489999999899,
       "uniqueStates": 424,
       "evaluations": 2460,
       "bestGenes": [
@@ -6818,7 +6818,7 @@
       "algorithm": "AG-E",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 1.1523109999999974,
+      "tAlgMs": 0.7622159999999951,
       "uniqueStates": 401,
       "evaluations": 2460,
       "bestGenes": [
@@ -6841,7 +6841,7 @@
       "algorithm": "AG-E",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 0.8182309999999973,
+      "tAlgMs": 0.9262689999999907,
       "uniqueStates": 390,
       "evaluations": 2460,
       "bestGenes": [
@@ -6864,7 +6864,7 @@
       "algorithm": "AG-E",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.7724620000000186,
+      "tAlgMs": 0.847297000000026,
       "uniqueStates": 386,
       "evaluations": 2460,
       "bestGenes": [
@@ -6887,7 +6887,7 @@
       "algorithm": "AG-E",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.7867870000000039,
+      "tAlgMs": 0.9302679999999839,
       "uniqueStates": 358,
       "evaluations": 2460,
       "bestGenes": [
@@ -6910,7 +6910,7 @@
       "algorithm": "AG-E",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 0.9618729999999971,
+      "tAlgMs": 0.7908280000000047,
       "uniqueStates": 412,
       "evaluations": 2460,
       "bestGenes": [
@@ -6933,7 +6933,7 @@
       "algorithm": "AG-E",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.7873490000000061,
+      "tAlgMs": 0.9662940000000049,
       "uniqueStates": 373,
       "evaluations": 2460,
       "bestGenes": [
@@ -6956,7 +6956,7 @@
       "algorithm": "AG-E",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.7877579999999966,
+      "tAlgMs": 0.7661879999999996,
       "uniqueStates": 455,
       "evaluations": 2460,
       "bestGenes": [
@@ -6979,7 +6979,7 @@
       "algorithm": "AG-E",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.7789280000000076,
+      "tAlgMs": 0.7562659999999823,
       "uniqueStates": 413,
       "evaluations": 2460,
       "bestGenes": [
@@ -7002,7 +7002,7 @@
       "algorithm": "AG-E",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.8981180000000109,
+      "tAlgMs": 0.7628229999999974,
       "uniqueStates": 376,
       "evaluations": 2460,
       "bestGenes": [
@@ -7025,7 +7025,7 @@
       "algorithm": "AG-E",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.7851619999999855,
+      "tAlgMs": 0.9996720000000039,
       "uniqueStates": 469,
       "evaluations": 2460,
       "bestGenes": [
@@ -7048,7 +7048,7 @@
       "algorithm": "AG-E",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 1.1074150000000031,
+      "tAlgMs": 0.766572999999994,
       "uniqueStates": 401,
       "evaluations": 2460,
       "bestGenes": [
@@ -7071,7 +7071,7 @@
       "algorithm": "AG-E",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 1.260627999999997,
+      "tAlgMs": 0.7645750000000078,
       "uniqueStates": 367,
       "evaluations": 2460,
       "bestGenes": [
@@ -7094,7 +7094,7 @@
       "algorithm": "AG-E",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.9286310000000242,
+      "tAlgMs": 0.762630999999999,
       "uniqueStates": 414,
       "evaluations": 2460,
       "bestGenes": [
@@ -7117,7 +7117,7 @@
       "algorithm": "AG-R",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 1.1095800000000224,
+      "tAlgMs": 1.1874590000000182,
       "uniqueStates": 307,
       "evaluations": 2380,
       "bestGenes": [
@@ -7140,7 +7140,7 @@
       "algorithm": "AG-R",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 1.2616960000000006,
+      "tAlgMs": 1.134695999999991,
       "uniqueStates": 349,
       "evaluations": 2380,
       "bestGenes": [
@@ -7163,7 +7163,7 @@
       "algorithm": "AG-R",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 1.10675599999999,
+      "tAlgMs": 1.0486219999999946,
       "uniqueStates": 378,
       "evaluations": 2380,
       "bestGenes": [
@@ -7186,7 +7186,7 @@
       "algorithm": "AG-R",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 1.0893949999999961,
+      "tAlgMs": 1.307815000000005,
       "uniqueStates": 326,
       "evaluations": 2380,
       "bestGenes": [
@@ -7209,7 +7209,7 @@
       "algorithm": "AG-R",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 1.0821439999999996,
+      "tAlgMs": 1.0471170000000143,
       "uniqueStates": 369,
       "evaluations": 2380,
       "bestGenes": [
@@ -7232,7 +7232,7 @@
       "algorithm": "AG-R",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 1.5026289999999847,
+      "tAlgMs": 1.0544840000000022,
       "uniqueStates": 401,
       "evaluations": 2380,
       "bestGenes": [
@@ -7255,7 +7255,7 @@
       "algorithm": "AG-R",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 1.295203999999984,
+      "tAlgMs": 1.176844999999986,
       "uniqueStates": 329,
       "evaluations": 2380,
       "bestGenes": [
@@ -7278,7 +7278,7 @@
       "algorithm": "AG-R",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 1.173181999999997,
+      "tAlgMs": 1.057534000000004,
       "uniqueStates": 345,
       "evaluations": 2380,
       "bestGenes": [
@@ -7301,7 +7301,7 @@
       "algorithm": "AG-R",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 1.2624480000000062,
+      "tAlgMs": 1.0456290000000195,
       "uniqueStates": 327,
       "evaluations": 2380,
       "bestGenes": [
@@ -7324,7 +7324,7 @@
       "algorithm": "AG-R",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 1.0745780000000025,
+      "tAlgMs": 1.1948820000000069,
       "uniqueStates": 358,
       "evaluations": 2380,
       "bestGenes": [
@@ -7347,7 +7347,7 @@
       "algorithm": "AG-R",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 1.100974000000008,
+      "tAlgMs": 1.0434349999999881,
       "uniqueStates": 332,
       "evaluations": 2380,
       "bestGenes": [
@@ -7370,7 +7370,7 @@
       "algorithm": "AG-R",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 1.2079880000000003,
+      "tAlgMs": 1.072226999999998,
       "uniqueStates": 360,
       "evaluations": 2380,
       "bestGenes": [
@@ -7393,7 +7393,7 @@
       "algorithm": "AG-R",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 1.0818499999999744,
+      "tAlgMs": 1.2019060000000081,
       "uniqueStates": 355,
       "evaluations": 2380,
       "bestGenes": [
@@ -7416,7 +7416,7 @@
       "algorithm": "AG-R",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 1.110570000000024,
+      "tAlgMs": 1.052944999999994,
       "uniqueStates": 346,
       "evaluations": 2380,
       "bestGenes": [
@@ -7439,7 +7439,7 @@
       "algorithm": "AG-R",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 1.7143070000000193,
+      "tAlgMs": 1.0679700000000025,
       "uniqueStates": 373,
       "evaluations": 2380,
       "bestGenes": [
@@ -7462,7 +7462,7 @@
       "algorithm": "AG-R",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 1.1166699999999992,
+      "tAlgMs": 1.033506000000017,
       "uniqueStates": 318,
       "evaluations": 2380,
       "bestGenes": [
@@ -7485,7 +7485,7 @@
       "algorithm": "AG-R",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 1.082525000000004,
+      "tAlgMs": 1.1739709999999945,
       "uniqueStates": 379,
       "evaluations": 2380,
       "bestGenes": [
@@ -7508,7 +7508,7 @@
       "algorithm": "AG-R",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 1.233080000000001,
+      "tAlgMs": 1.0396619999999928,
       "uniqueStates": 365,
       "evaluations": 2380,
       "bestGenes": [
@@ -7531,7 +7531,7 @@
       "algorithm": "AG-R",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 1.0673500000000047,
+      "tAlgMs": 1.0643500000000188,
       "uniqueStates": 422,
       "evaluations": 2380,
       "bestGenes": [
@@ -7554,7 +7554,7 @@
       "algorithm": "AG-R",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 1.108255000000014,
+      "tAlgMs": 1.3830150000000003,
       "uniqueStates": 360,
       "evaluations": 2380,
       "bestGenes": [
@@ -7577,7 +7577,7 @@
       "algorithm": "AG-R",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 1.2214089999999942,
+      "tAlgMs": 1.0696410000000185,
       "uniqueStates": 345,
       "evaluations": 2380,
       "bestGenes": [
@@ -7600,7 +7600,7 @@
       "algorithm": "AG-R",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 1.067750999999987,
+      "tAlgMs": 1.0503490000000113,
       "uniqueStates": 341,
       "evaluations": 2380,
       "bestGenes": [
@@ -7623,7 +7623,7 @@
       "algorithm": "AG-R",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 1.4060949999999934,
+      "tAlgMs": 1.2027989999999988,
       "uniqueStates": 322,
       "evaluations": 2380,
       "bestGenes": [
@@ -7646,7 +7646,7 @@
       "algorithm": "AG-R",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 1.471102000000002,
+      "tAlgMs": 1.0664019999999823,
       "uniqueStates": 423,
       "evaluations": 2380,
       "bestGenes": [
@@ -7669,7 +7669,7 @@
       "algorithm": "AG-R",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 1.1241919999999936,
+      "tAlgMs": 1.061142999999987,
       "uniqueStates": 388,
       "evaluations": 2380,
       "bestGenes": [
@@ -7692,7 +7692,7 @@
       "algorithm": "AG-R",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 1.1197219999999959,
+      "tAlgMs": 1.312359000000015,
       "uniqueStates": 324,
       "evaluations": 2380,
       "bestGenes": [
@@ -7715,7 +7715,7 @@
       "algorithm": "AG-R",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 1.2501760000000104,
+      "tAlgMs": 1.0744650000000036,
       "uniqueStates": 435,
       "evaluations": 2380,
       "bestGenes": [
@@ -7738,7 +7738,7 @@
       "algorithm": "AG-R",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 1.0905539999999974,
+      "tAlgMs": 1.0793079999999975,
       "uniqueStates": 395,
       "evaluations": 2380,
       "bestGenes": [
@@ -7761,7 +7761,7 @@
       "algorithm": "AG-R",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 1.0944039999999973,
+      "tAlgMs": 1.2746629999999755,
       "uniqueStates": 406,
       "evaluations": 2380,
       "bestGenes": [
@@ -7784,7 +7784,7 @@
       "algorithm": "AG-R",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 1.206943999999993,
+      "tAlgMs": 1.059174000000013,
       "uniqueStates": 366,
       "evaluations": 2381,
       "bestGenes": [
@@ -7807,7 +7807,7 @@
       "algorithm": "BA",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 1.0011659999999836,
+      "tAlgMs": 0.7047450000000026,
       "uniqueStates": 4034,
       "evaluations": 4080,
       "bestGenes": [
@@ -7830,7 +7830,7 @@
       "algorithm": "BA",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 1.0142659999999921,
+      "tAlgMs": 0.8534970000000044,
       "uniqueStates": 4034,
       "evaluations": 4080,
       "bestGenes": [
@@ -7853,7 +7853,7 @@
       "algorithm": "BA",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 1.2039330000000064,
+      "tAlgMs": 0.6636970000000133,
       "uniqueStates": 4038,
       "evaluations": 4080,
       "bestGenes": [
@@ -7876,7 +7876,7 @@
       "algorithm": "BA",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 0.699466000000001,
+      "tAlgMs": 0.6621600000000001,
       "uniqueStates": 4033,
       "evaluations": 4080,
       "bestGenes": [
@@ -7899,7 +7899,7 @@
       "algorithm": "BA",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 0.7183499999999867,
+      "tAlgMs": 1.302964000000003,
       "uniqueStates": 4032,
       "evaluations": 4080,
       "bestGenes": [
@@ -7922,7 +7922,7 @@
       "algorithm": "BA",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 1.3601990000000228,
+      "tAlgMs": 0.655208999999985,
       "uniqueStates": 4045,
       "evaluations": 4080,
       "bestGenes": [
@@ -7945,7 +7945,7 @@
       "algorithm": "BA",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 0.700601000000006,
+      "tAlgMs": 0.6427759999999978,
       "uniqueStates": 4035,
       "evaluations": 4080,
       "bestGenes": [
@@ -7968,7 +7968,7 @@
       "algorithm": "BA",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 0.7036290000000349,
+      "tAlgMs": 1.3790500000000065,
       "uniqueStates": 4031,
       "evaluations": 4080,
       "bestGenes": [
@@ -7991,7 +7991,7 @@
       "algorithm": "BA",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 1.334167999999977,
+      "tAlgMs": 1.6104349999999954,
       "uniqueStates": 4038,
       "evaluations": 4080,
       "bestGenes": [
@@ -8014,7 +8014,7 @@
       "algorithm": "BA",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 1.4790640000000508,
+      "tAlgMs": 1.4582910000000027,
       "uniqueStates": 4036,
       "evaluations": 4080,
       "bestGenes": [
@@ -8037,7 +8037,7 @@
       "algorithm": "BA",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 2.4692249999999945,
+      "tAlgMs": 0.9532600000000002,
       "uniqueStates": 4033,
       "evaluations": 4080,
       "bestGenes": [
@@ -8060,7 +8060,7 @@
       "algorithm": "BA",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 0.8479230000000371,
+      "tAlgMs": 0.6668359999999893,
       "uniqueStates": 4041,
       "evaluations": 4080,
       "bestGenes": [
@@ -8083,7 +8083,7 @@
       "algorithm": "BA",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 0.7043580000000134,
+      "tAlgMs": 0.9473910000000103,
       "uniqueStates": 4029,
       "evaluations": 4080,
       "bestGenes": [
@@ -8106,7 +8106,7 @@
       "algorithm": "BA",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 1.0849849999999606,
+      "tAlgMs": 1.4537479999999903,
       "uniqueStates": 4031,
       "evaluations": 4080,
       "bestGenes": [
@@ -8129,7 +8129,7 @@
       "algorithm": "BA",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 1.378974000000028,
+      "tAlgMs": 1.4419049999999913,
       "uniqueStates": 4041,
       "evaluations": 4080,
       "bestGenes": [
@@ -8152,7 +8152,7 @@
       "algorithm": "BA",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 1.3918189999999981,
+      "tAlgMs": 1.3819799999999987,
       "uniqueStates": 4040,
       "evaluations": 4080,
       "bestGenes": [
@@ -8175,7 +8175,7 @@
       "algorithm": "BA",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 1.2250099999999975,
+      "tAlgMs": 0.743912999999992,
       "uniqueStates": 4024,
       "evaluations": 4080,
       "bestGenes": [
@@ -8198,7 +8198,7 @@
       "algorithm": "BA",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 0.7421379999999544,
+      "tAlgMs": 0.7700080000000185,
       "uniqueStates": 4038,
       "evaluations": 4080,
       "bestGenes": [
@@ -8221,7 +8221,7 @@
       "algorithm": "BA",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 1.1906319999999937,
+      "tAlgMs": 0.6790769999999782,
       "uniqueStates": 4044,
       "evaluations": 4080,
       "bestGenes": [
@@ -8244,7 +8244,7 @@
       "algorithm": "BA",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 0.9631239999999934,
+      "tAlgMs": 0.664416000000017,
       "uniqueStates": 4039,
       "evaluations": 4080,
       "bestGenes": [
@@ -8267,7 +8267,7 @@
       "algorithm": "BA",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 0.9017440000000079,
+      "tAlgMs": 0.6987740000000144,
       "uniqueStates": 4030,
       "evaluations": 4080,
       "bestGenes": [
@@ -8290,7 +8290,7 @@
       "algorithm": "BA",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 1.1532819999999901,
+      "tAlgMs": 0.9452269999999885,
       "uniqueStates": 4036,
       "evaluations": 4080,
       "bestGenes": [
@@ -8313,7 +8313,7 @@
       "algorithm": "BA",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 0.6881109999999921,
+      "tAlgMs": 0.6761079999999993,
       "uniqueStates": 4029,
       "evaluations": 4080,
       "bestGenes": [
@@ -8336,7 +8336,7 @@
       "algorithm": "BA",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 0.6631459999999834,
+      "tAlgMs": 0.6863819999999805,
       "uniqueStates": 4044,
       "evaluations": 4080,
       "bestGenes": [
@@ -8359,7 +8359,7 @@
       "algorithm": "BA",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 0.650244999999984,
+      "tAlgMs": 0.6737570000000233,
       "uniqueStates": 4036,
       "evaluations": 4080,
       "bestGenes": [
@@ -8382,7 +8382,7 @@
       "algorithm": "BA",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 0.7310459999999921,
+      "tAlgMs": 0.6932659999999942,
       "uniqueStates": 4041,
       "evaluations": 4080,
       "bestGenes": [
@@ -8405,7 +8405,7 @@
       "algorithm": "BA",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 0.6703210000000013,
+      "tAlgMs": 0.9279950000000099,
       "uniqueStates": 4040,
       "evaluations": 4080,
       "bestGenes": [
@@ -8428,7 +8428,7 @@
       "algorithm": "BA",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 0.9914319999999748,
+      "tAlgMs": 0.6602889999999775,
       "uniqueStates": 4022,
       "evaluations": 4080,
       "bestGenes": [
@@ -8451,7 +8451,7 @@
       "algorithm": "BA",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 0.653808999999967,
+      "tAlgMs": 0.6947650000000181,
       "uniqueStates": 4037,
       "evaluations": 4080,
       "bestGenes": [
@@ -8474,7 +8474,7 @@
       "algorithm": "BA",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 0.7241369999999847,
+      "tAlgMs": 0.74926099999999,
       "uniqueStates": 4048,
       "evaluations": 4080,
       "bestGenes": [
@@ -8497,7 +8497,7 @@
       "algorithm": "AG-E",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 1.8384780000000092,
+      "tAlgMs": 1.3231590000000324,
       "uniqueStates": 508,
       "evaluations": 4080,
       "bestGenes": [
@@ -8520,7 +8520,7 @@
       "algorithm": "AG-E",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 1.4963129999999865,
+      "tAlgMs": 1.5065030000000093,
       "uniqueStates": 437,
       "evaluations": 4080,
       "bestGenes": [
@@ -8543,7 +8543,7 @@
       "algorithm": "AG-E",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 1.77207199999998,
+      "tAlgMs": 1.2926590000000147,
       "uniqueStates": 528,
       "evaluations": 4080,
       "bestGenes": [
@@ -8566,7 +8566,7 @@
       "algorithm": "AG-E",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 1.274370000000033,
+      "tAlgMs": 1.2766640000000393,
       "uniqueStates": 464,
       "evaluations": 4080,
       "bestGenes": [
@@ -8589,7 +8589,7 @@
       "algorithm": "AG-E",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 1.2986080000000015,
+      "tAlgMs": 1.3084649999999556,
       "uniqueStates": 507,
       "evaluations": 4080,
       "bestGenes": [
@@ -8612,7 +8612,7 @@
       "algorithm": "AG-E",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 1.2923870000000193,
+      "tAlgMs": 1.332933999999966,
       "uniqueStates": 563,
       "evaluations": 4080,
       "bestGenes": [
@@ -8635,7 +8635,7 @@
       "algorithm": "AG-E",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 2.0171169999999847,
+      "tAlgMs": 1.545287999999971,
       "uniqueStates": 470,
       "evaluations": 4080,
       "bestGenes": [
@@ -8658,7 +8658,7 @@
       "algorithm": "AG-E",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 1.402577000000008,
+      "tAlgMs": 1.3194410000000403,
       "uniqueStates": 525,
       "evaluations": 4080,
       "bestGenes": [
@@ -8681,7 +8681,7 @@
       "algorithm": "AG-E",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 1.3085700000000315,
+      "tAlgMs": 1.257585000000006,
       "uniqueStates": 451,
       "evaluations": 4080,
       "bestGenes": [
@@ -8704,7 +8704,7 @@
       "algorithm": "AG-E",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 1.295466000000033,
+      "tAlgMs": 1.3613559999999438,
       "uniqueStates": 534,
       "evaluations": 4080,
       "bestGenes": [
@@ -8727,7 +8727,7 @@
       "algorithm": "AG-E",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 1.3337889999999675,
+      "tAlgMs": 1.802521000000013,
       "uniqueStates": 493,
       "evaluations": 4080,
       "bestGenes": [
@@ -8750,7 +8750,7 @@
       "algorithm": "AG-E",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 1.5954910000000382,
+      "tAlgMs": 1.3204850000000192,
       "uniqueStates": 470,
       "evaluations": 4080,
       "bestGenes": [
@@ -8773,7 +8773,7 @@
       "algorithm": "AG-E",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 1.3008700000000317,
+      "tAlgMs": 1.2698890000000347,
       "uniqueStates": 479,
       "evaluations": 4080,
       "bestGenes": [
@@ -8796,7 +8796,7 @@
       "algorithm": "AG-E",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 1.643191999999999,
+      "tAlgMs": 1.28051099999999,
       "uniqueStates": 483,
       "evaluations": 4080,
       "bestGenes": [
@@ -8819,7 +8819,7 @@
       "algorithm": "AG-E",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 1.5440710000000308,
+      "tAlgMs": 1.3488399999999956,
       "uniqueStates": 552,
       "evaluations": 4080,
       "bestGenes": [
@@ -8842,7 +8842,7 @@
       "algorithm": "AG-E",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 1.6430639999999812,
+      "tAlgMs": 1.5643660000000068,
       "uniqueStates": 452,
       "evaluations": 4080,
       "bestGenes": [
@@ -8865,7 +8865,7 @@
       "algorithm": "AG-E",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 1.334272999999996,
+      "tAlgMs": 1.2774759999999787,
       "uniqueStates": 505,
       "evaluations": 4080,
       "bestGenes": [
@@ -8888,7 +8888,7 @@
       "algorithm": "AG-E",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 1.3416330000000016,
+      "tAlgMs": 1.2593759999999747,
       "uniqueStates": 490,
       "evaluations": 4080,
       "bestGenes": [
@@ -8911,7 +8911,7 @@
       "algorithm": "AG-E",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 1.3133249999999634,
+      "tAlgMs": 1.287351000000001,
       "uniqueStates": 453,
       "evaluations": 4080,
       "bestGenes": [
@@ -8934,7 +8934,7 @@
       "algorithm": "AG-E",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 1.3217510000000061,
+      "tAlgMs": 1.2849509999999782,
       "uniqueStates": 545,
       "evaluations": 4080,
       "bestGenes": [
@@ -8957,7 +8957,7 @@
       "algorithm": "AG-E",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 2.017965000000004,
+      "tAlgMs": 1.489688000000001,
       "uniqueStates": 507,
       "evaluations": 4080,
       "bestGenes": [
@@ -8980,7 +8980,7 @@
       "algorithm": "AG-E",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 1.495335999999952,
+      "tAlgMs": 1.3178340000000048,
       "uniqueStates": 545,
       "evaluations": 4080,
       "bestGenes": [
@@ -9003,7 +9003,7 @@
       "algorithm": "AG-E",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 1.2839010000000144,
+      "tAlgMs": 1.2451819999999998,
       "uniqueStates": 461,
       "evaluations": 4080,
       "bestGenes": [
@@ -9026,7 +9026,7 @@
       "algorithm": "AG-E",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 1.3080230000000483,
+      "tAlgMs": 1.2889729999999986,
       "uniqueStates": 503,
       "evaluations": 4080,
       "bestGenes": [
@@ -9049,7 +9049,7 @@
       "algorithm": "AG-E",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 1.7456449999999677,
+      "tAlgMs": 1.5074450000000184,
       "uniqueStates": 541,
       "evaluations": 4080,
       "bestGenes": [
@@ -9072,7 +9072,7 @@
       "algorithm": "AG-E",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 1.3071610000000078,
+      "tAlgMs": 1.2984440000000177,
       "uniqueStates": 528,
       "evaluations": 4080,
       "bestGenes": [
@@ -9095,7 +9095,7 @@
       "algorithm": "AG-E",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 1.3142420000000357,
+      "tAlgMs": 1.3427409999999895,
       "uniqueStates": 479,
       "evaluations": 4080,
       "bestGenes": [
@@ -9118,7 +9118,7 @@
       "algorithm": "AG-E",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 1.8191120000000183,
+      "tAlgMs": 1.2629309999999805,
       "uniqueStates": 560,
       "evaluations": 4080,
       "bestGenes": [
@@ -9141,7 +9141,7 @@
       "algorithm": "AG-E",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 1.8495090000000118,
+      "tAlgMs": 1.2848190000000272,
       "uniqueStates": 530,
       "evaluations": 4080,
       "bestGenes": [
@@ -9164,7 +9164,7 @@
       "algorithm": "AG-E",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 1.2841510000000085,
+      "tAlgMs": 1.5544699999999807,
       "uniqueStates": 477,
       "evaluations": 4080,
       "bestGenes": [
@@ -9187,7 +9187,7 @@
       "algorithm": "AG-R",
       "seed": 1,
       "validRun": true,
-      "tAlgMs": 1.7633629999999698,
+      "tAlgMs": 1.745933999999977,
       "uniqueStates": 467,
       "evaluations": 3981,
       "bestGenes": [
@@ -9210,7 +9210,7 @@
       "algorithm": "AG-R",
       "seed": 2,
       "validRun": true,
-      "tAlgMs": 1.7270780000000059,
+      "tAlgMs": 1.708155999999974,
       "uniqueStates": 441,
       "evaluations": 3981,
       "bestGenes": [
@@ -9233,7 +9233,7 @@
       "algorithm": "AG-R",
       "seed": 3,
       "validRun": true,
-      "tAlgMs": 2.4796799999999735,
+      "tAlgMs": 1.7037629999999808,
       "uniqueStates": 468,
       "evaluations": 3981,
       "bestGenes": [
@@ -9256,7 +9256,7 @@
       "algorithm": "AG-R",
       "seed": 4,
       "validRun": true,
-      "tAlgMs": 1.8143780000000334,
+      "tAlgMs": 1.938681000000031,
       "uniqueStates": 400,
       "evaluations": 3980,
       "bestGenes": [
@@ -9279,7 +9279,7 @@
       "algorithm": "AG-R",
       "seed": 5,
       "validRun": true,
-      "tAlgMs": 1.7377690000000143,
+      "tAlgMs": 1.7101820000000316,
       "uniqueStates": 479,
       "evaluations": 3984,
       "bestGenes": [
@@ -9302,7 +9302,7 @@
       "algorithm": "AG-R",
       "seed": 6,
       "validRun": true,
-      "tAlgMs": 1.7518759999999816,
+      "tAlgMs": 1.7414309999999773,
       "uniqueStates": 526,
       "evaluations": 3981,
       "bestGenes": [
@@ -9325,7 +9325,7 @@
       "algorithm": "AG-R",
       "seed": 7,
       "validRun": true,
-      "tAlgMs": 2.0563470000000166,
+      "tAlgMs": 1.7134090000000128,
       "uniqueStates": 435,
       "evaluations": 3981,
       "bestGenes": [
@@ -9348,7 +9348,7 @@
       "algorithm": "AG-R",
       "seed": 8,
       "validRun": true,
-      "tAlgMs": 1.8872099999999818,
+      "tAlgMs": 1.928480000000036,
       "uniqueStates": 475,
       "evaluations": 3980,
       "bestGenes": [
@@ -9371,7 +9371,7 @@
       "algorithm": "AG-R",
       "seed": 9,
       "validRun": true,
-      "tAlgMs": 2.0048369999999522,
+      "tAlgMs": 1.7036449999999945,
       "uniqueStates": 406,
       "evaluations": 3980,
       "bestGenes": [
@@ -9394,7 +9394,7 @@
       "algorithm": "AG-R",
       "seed": 10,
       "validRun": true,
-      "tAlgMs": 1.7606470000000058,
+      "tAlgMs": 1.7120080000000257,
       "uniqueStates": 454,
       "evaluations": 3981,
       "bestGenes": [
@@ -9417,7 +9417,7 @@
       "algorithm": "AG-R",
       "seed": 11,
       "validRun": true,
-      "tAlgMs": 1.9465379999999755,
+      "tAlgMs": 1.7643739999999752,
       "uniqueStates": 435,
       "evaluations": 3981,
       "bestGenes": [
@@ -9440,7 +9440,7 @@
       "algorithm": "AG-R",
       "seed": 12,
       "validRun": true,
-      "tAlgMs": 1.8210520000000088,
+      "tAlgMs": 1.904373000000021,
       "uniqueStates": 503,
       "evaluations": 3982,
       "bestGenes": [
@@ -9463,7 +9463,7 @@
       "algorithm": "AG-R",
       "seed": 13,
       "validRun": true,
-      "tAlgMs": 1.8703749999999673,
+      "tAlgMs": 1.7185509999999908,
       "uniqueStates": 474,
       "evaluations": 3980,
       "bestGenes": [
@@ -9486,7 +9486,7 @@
       "algorithm": "AG-R",
       "seed": 14,
       "validRun": true,
-      "tAlgMs": 1.9057750000000055,
+      "tAlgMs": 1.7179360000000088,
       "uniqueStates": 445,
       "evaluations": 3980,
       "bestGenes": [
@@ -9509,7 +9509,7 @@
       "algorithm": "AG-R",
       "seed": 15,
       "validRun": true,
-      "tAlgMs": 2.667519000000027,
+      "tAlgMs": 1.710630999999978,
       "uniqueStates": 500,
       "evaluations": 3981,
       "bestGenes": [
@@ -9532,7 +9532,7 @@
       "algorithm": "AG-R",
       "seed": 16,
       "validRun": true,
-      "tAlgMs": 1.7807920000000195,
+      "tAlgMs": 1.997165999999993,
       "uniqueStates": 433,
       "evaluations": 3981,
       "bestGenes": [
@@ -9555,7 +9555,7 @@
       "algorithm": "AG-R",
       "seed": 17,
       "validRun": true,
-      "tAlgMs": 1.7849810000000161,
+      "tAlgMs": 1.7220189999999889,
       "uniqueStates": 460,
       "evaluations": 3982,
       "bestGenes": [
@@ -9578,7 +9578,7 @@
       "algorithm": "AG-R",
       "seed": 18,
       "validRun": true,
-      "tAlgMs": 1.7763590000000136,
+      "tAlgMs": 1.7396630000000073,
       "uniqueStates": 571,
       "evaluations": 3984,
       "bestGenes": [
@@ -9601,7 +9601,7 @@
       "algorithm": "AG-R",
       "seed": 19,
       "validRun": true,
-      "tAlgMs": 2.4738330000000133,
+      "tAlgMs": 1.7013000000000034,
       "uniqueStates": 466,
       "evaluations": 3982,
       "bestGenes": [
@@ -9624,7 +9624,7 @@
       "algorithm": "AG-R",
       "seed": 20,
       "validRun": true,
-      "tAlgMs": 1.8121590000000083,
+      "tAlgMs": 1.896618999999987,
       "uniqueStates": 515,
       "evaluations": 3982,
       "bestGenes": [
@@ -9647,7 +9647,7 @@
       "algorithm": "AG-R",
       "seed": 21,
       "validRun": true,
-      "tAlgMs": 1.756684000000007,
+      "tAlgMs": 1.6951080000000047,
       "uniqueStates": 433,
       "evaluations": 3982,
       "bestGenes": [
@@ -9670,7 +9670,7 @@
       "algorithm": "AG-R",
       "seed": 22,
       "validRun": true,
-      "tAlgMs": 1.7533950000000118,
+      "tAlgMs": 1.7622939999999971,
       "uniqueStates": 467,
       "evaluations": 3981,
       "bestGenes": [
@@ -9693,7 +9693,7 @@
       "algorithm": "AG-R",
       "seed": 23,
       "validRun": true,
-      "tAlgMs": 1.975229000000013,
+      "tAlgMs": 1.712838999999974,
       "uniqueStates": 437,
       "evaluations": 3980,
       "bestGenes": [
@@ -9716,7 +9716,7 @@
       "algorithm": "AG-R",
       "seed": 24,
       "validRun": true,
-      "tAlgMs": 2.1043150000000423,
+      "tAlgMs": 1.941773000000012,
       "uniqueStates": 562,
       "evaluations": 3983,
       "bestGenes": [
@@ -9739,7 +9739,7 @@
       "algorithm": "AG-R",
       "seed": 25,
       "validRun": true,
-      "tAlgMs": 1.8182879999999955,
+      "tAlgMs": 1.7402870000000235,
       "uniqueStates": 555,
       "evaluations": 3983,
       "bestGenes": [
@@ -9762,7 +9762,7 @@
       "algorithm": "AG-R",
       "seed": 26,
       "validRun": true,
-      "tAlgMs": 1.730840999999998,
+      "tAlgMs": 1.7289309999999887,
       "uniqueStates": 528,
       "evaluations": 3983,
       "bestGenes": [
@@ -9785,7 +9785,7 @@
       "algorithm": "AG-R",
       "seed": 27,
       "validRun": true,
-      "tAlgMs": 2.132014999999967,
+      "tAlgMs": 1.7175149999999917,
       "uniqueStates": 430,
       "evaluations": 3982,
       "bestGenes": [
@@ -9808,7 +9808,7 @@
       "algorithm": "AG-R",
       "seed": 28,
       "validRun": true,
-      "tAlgMs": 1.7352779999999939,
+      "tAlgMs": 1.9756780000000163,
       "uniqueStates": 520,
       "evaluations": 3981,
       "bestGenes": [
@@ -9831,7 +9831,7 @@
       "algorithm": "AG-R",
       "seed": 29,
       "validRun": true,
-      "tAlgMs": 1.933922999999993,
+      "tAlgMs": 1.733912000000032,
       "uniqueStates": 512,
       "evaluations": 3983,
       "bestGenes": [
@@ -9854,7 +9854,7 @@
       "algorithm": "AG-R",
       "seed": 30,
       "validRun": true,
-      "tAlgMs": 2.0541470000000004,
+      "tAlgMs": 1.699893999999972,
       "uniqueStates": 455,
       "evaluations": 3981,
       "bestGenes": [

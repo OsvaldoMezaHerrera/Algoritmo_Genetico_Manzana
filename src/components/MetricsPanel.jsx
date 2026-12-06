@@ -10,6 +10,7 @@ import {
   Fingerprint,
   Percent,
 } from 'lucide-react';
+import TermTooltip from './TermTooltip.jsx';
 
 /**
  * Panel de métricas experimentales con separación estricta entre
@@ -61,17 +62,23 @@ export default function MetricsPanel({
           <div className="flex items-center justify-between text-xs text-emerald-400 font-semibold uppercase tracking-wide">
             <span className="flex items-center gap-1.5">
               <Timer className="w-4 h-4" />
-              Tiempo de Búsqueda (t_alg)
+              <span>
+                Tiempo de Búsqueda (
+                <TermTooltip term="t_alg" className="font-mono lowercase">
+                  t_alg
+                </TermTooltip>
+                )
+              </span>
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
-              Motor Puro
+              Cómputo Aislado
             </span>
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-white">
             {tAlgMs !== null ? `${tAlgMs.toFixed(3)} ms` : '— ms'}
           </div>
           <p className="text-[11px] text-slate-400 mt-1">
-            Cronometrado en <code className="text-slate-300">src/engine/</code> antes de renderizar.
+            Cronometrado de forma aislada antes de iniciar el renderizado.
           </p>
         </div>
 
@@ -80,17 +87,23 @@ export default function MetricsPanel({
           <div className="flex items-center justify-between text-xs text-sky-400 font-semibold uppercase tracking-wide">
             <span className="flex items-center gap-1.5">
               <MonitorPlay className="w-4 h-4" />
-              Tiempo de Animación (t_anim)
+              <span>
+                Tiempo de Animación (
+                <TermTooltip term="t_anim" className="font-mono lowercase">
+                  t_anim
+                </TermTooltip>
+                )
+              </span>
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30">
-              GUI / Canvas
+              Visualización
             </span>
           </div>
           <div className="mt-2 font-mono text-2xl font-bold text-white">
             {hasSnapshot ? `${tAnimMs.toFixed(1)} ms` : '0.0 ms'}
           </div>
           <p className="text-[11px] text-slate-400 mt-1">
-            Tiempo acumulado de reproducción visual e interfaz gráfica.
+            Tiempo acumulado de reproducción visual en pantalla.
           </p>
         </div>
 
@@ -128,7 +141,9 @@ export default function MetricsPanel({
         <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
             <Trophy className="w-3.5 h-3.5 text-emerald-400" />
-            Mejor Calidad Q
+            <span>
+              Mejor Calidad <TermTooltip term="Q">Q(g)</TermTooltip>
+            </span>
           </div>
           <div
             className={`mt-1.5 font-mono text-xl font-bold ${
@@ -156,7 +171,9 @@ export default function MetricsPanel({
         <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
             <TrendingDown className="w-3.5 h-3.5 text-sky-400" />
-            Costo C = 100 − Q
+            <span>
+              Costo <TermTooltip term="C">C = 100 − Q</TermTooltip>
+            </span>
           </div>
           <div className="mt-1.5 font-mono text-xl font-bold text-slate-100">
             {leader ? leader.C.toFixed(2) : '—'}
@@ -176,7 +193,9 @@ export default function MetricsPanel({
             ) : (
               <ShieldAlert className="w-3.5 h-3.5 text-red-400" />
             )}
-            Violación V(g)
+            <span>
+              Violación <TermTooltip term="V">V(g)</TermTooltip>
+            </span>
           </div>
           <div
             className={`mt-1.5 font-mono text-xl font-bold ${

@@ -7,12 +7,13 @@ import {
   Activity,
   FlaskConical,
 } from 'lucide-react';
-import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS } from './engine/problem.js';
+import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS, clamp } from './engine/problem.js';
 import { runAlgorithm, ALGORITHMS } from './engine/algorithms.js';
 import ControlsPanel from './components/ControlsPanel.jsx';
 import ScatterCanvas from './components/ScatterCanvas.jsx';
 import MetricsPanel from './components/MetricsPanel.jsx';
 import BenchmarkView from './components/BenchmarkView.jsx';
+import TermTooltip from './components/TermTooltip.jsx';
 
 function buildPresetParams(levelId) {
   const lvl = LEVELS[levelId] ?? LEVELS[1];
@@ -28,6 +29,42 @@ function buildPresetParams(levelId) {
   };
 }
 
+function sanitizeCustomParams(params, levelId) {
+  const preset = buildPresetParams(levelId);
+  const clampParam = (val, fallback, min, max, integer = false) => {
+    const num = Number(val);
+    if (val === '' || val === null || val === undefined || !Number.isFinite(num)) {
+      return fallback;
+    }
+    const bounded = clamp(num, min, max);
+    return integer ? Math.trunc(bounded) : bounded;
+  };
+
+  const N = clampParam(params.N, preset.N, 10, 300, true);
+  return {
+    N,
+    T: clampParam(params.T, preset.T, 5, 200, true),
+    tauTam: clampParam(params.tauTam, preset.tauTam, GENE_BOUNDS.tam.min, GENE_BOUNDS.tam.max),
+    tauBrix: clampParam(
+      params.tauBrix,
+      preset.tauBrix,
+      GENE_BOUNDS.brix.min,
+      GENE_BOUNDS.brix.max
+    ),
+    tauDef: clampParam(params.tauDef, preset.tauDef, GENE_BOUNDS.def.min, GENE_BOUNDS.def.max),
+    pc: clampParam(params.pc, preset.pc, 0, 1),
+    pm: clampParam(params.pm, preset.pm, 0, 1),
+    elitismCount: clampParam(params.elitismCount, preset.elitismCount, 0, Math.min(10, N), true),
+  };
+}
+
+function clampSeed(rawSeed) {
+  const num = Number(rawSeed);
+  if (rawSeed === '' || rawSeed === null || rawSeed === undefined || !Number.isFinite(num)) {
+    return 1;
+  }
+  return Math.max(1, Math.min(30, Math.trunc(num)));
+}
 export default function App() {
   // Pestaña activa de navegación principal
   const [activeTab, setActiveTab] = useState('simulator'); // 'simulator' | 'benchmark'
@@ -94,12 +131,12 @@ export default function App() {
 
   const handleChangeSeed = (nextSeed) => {
     resetPlayback();
-    setSeed(nextSeed);
+    setSeed(clampSeed(nextSeed));
   };
 
   const handleChangeCustomParam = (key, value) => {
     resetPlayback();
-    setCustomParams((prev) => ({ ...prev, [key]: value }));
+    setCustomParams((prev) => sanitizeCustomParams({ ...prev, [key]: value }, levelId));
   };
 
   const handleResetCustomParams = () => {
@@ -112,14 +149,16 @@ export default function App() {
    * cualquier fotograma de animación (garantizando separación estricta t_alg vs. t_anim).
    */
   const computeIsolatedRun = useCallback(() => {
-    const validSeed = Math.max(1, Math.min(999999, Math.floor(Number(seed) || 1)));
+    const validSeed = clampSeed(seed);
     if (seed !== validSeed) {
       setSeed(validSeed);
     }
 
+    const safeParams = sanitizeCustomParams(customParams, levelId);
+
     const config = {
       level: levelId,
-      ...customParams,
+      ...safeParams,
       recordHistory: true,
     };
 
@@ -279,20 +318,27 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-6 md:px-8 md:py-8">
       <div className="max-w-[1440px] mx-auto space-y-6">
-        {/* Encabezado Académico */}
+        {/* Encabezado Principal */}
         <header className="border-b border-slate-800/90 pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
               <Cpu className="w-4 h-4" />
-              Ingeniería en Sistemas / IA · 7.º Cuatrimestre · Optimización con Restricciones
+              Optimización Evolutiva con Restricciones · Control de Calidad Agroindustrial
             </div>
             <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-              Selección Óptima de Manzana mediante Algoritmo Genético Restringido (AG-R)
+              Selección Óptima de Manzana mediante Algoritmo Genético Restringido (
+              <TermTooltip term="AG-R">AG-R</TermTooltip>)
             </h1>
             <p className="text-slate-400 mt-1 text-sm">
               Simulador interactivo con separación estricta entre tiempo de cómputo algorítmico (
-              <code className="text-emerald-300 font-mono">t_alg</code>) y reproducción gráfica (
-              <code className="text-sky-300 font-mono">t_anim</code>).
+              <TermTooltip term="t_alg" className="text-emerald-300 font-mono">
+                t_alg
+              </TermTooltip>
+              ) y reproducción gráfica (
+              <TermTooltip term="t_anim" className="text-sky-300 font-mono">
+                t_anim
+              </TermTooltip>
+              ).
             </p>
           </div>
 
@@ -303,15 +349,15 @@ export default function App() {
               Modelo Matemático Activo
             </div>
             <div>
-              Q(g) = 100·[0.35·n_tam + 0.45·n_brix + 0.20·(1 − n_def)]
+              <TermTooltip term="Q">Q(g)</TermTooltip> = 100·[0.35·n_tam + 0.45·n_brix + 0.20·(1 − n_def)]
             </div>
             <div className="text-slate-400">
-              V(g) = v_tam + 4·v_brix + 3·v_def · Factible ⇔ V(g) = 0
+              <TermTooltip term="V">V(g)</TermTooltip> = v_tam + 4·v_brix + 3·v_def · Factible ⇔ V(g) = 0
             </div>
           </div>
         </header>
 
-        {/* Barra Superior de Pestañas: Simulador en Vivo vs. Experimentos y Gráficas */}
+        {/* Barra Superior de Pestañas: Simulador en Vivo vs. Análisis Comparativo y Gráficas */}
         <nav
           aria-label="Vistas principales del sistema"
           className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4"
@@ -340,7 +386,7 @@ export default function App() {
               }`}
             >
               <FlaskConical className="w-4 h-4" />
-              Experimentos y Gráficas
+              Análisis Comparativo y Gráficas
               <span
                 className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
                   activeTab === 'benchmark'
@@ -348,15 +394,15 @@ export default function App() {
                     : 'bg-slate-800 text-slate-300'
                 }`}
               >
-                270 corridas · IEEE
+                270 corridas
               </span>
             </button>
           </div>
 
           <div className="text-xs text-slate-400 font-mono">
             {activeTab === 'simulator'
-              ? 'Modo interactivo paso a paso (Plano 2D Calibre × °Brix)'
-              : 'Protocolo estadístico completo (Semillas 1–30 · Tablas III/IV · Figs. 3–5)'}
+              ? 'Modo interactivo paso a paso · Plano 2D Calibre × °Brix'
+              : 'Protocolo estadístico reproducible · 3 niveles × 3 algoritmos × 30 semillas'}
           </div>
         </nav>
 
@@ -443,8 +489,12 @@ export default function App() {
 
                 {currentLeader && (
                   <div className="font-mono text-[11px] flex items-center gap-3 text-slate-300">
-                    <span>Q = {currentLeader.Q.toFixed(2)}</span>
-                    <span>C = {currentLeader.C.toFixed(2)}</span>
+                    <span>
+                      <TermTooltip term="Q">Q</TermTooltip> = {currentLeader.Q.toFixed(2)}
+                    </span>
+                    <span>
+                      <TermTooltip term="C">C</TermTooltip> = {currentLeader.C.toFixed(2)}
+                    </span>
                     <span
                       className={
                         currentLeader.feasible
@@ -452,9 +502,16 @@ export default function App() {
                           : 'text-red-400 font-semibold'
                       }
                     >
-                      {currentLeader.feasible
-                        ? 'FACTIBLE (V = 0)'
-                        : `INVIABLE (V = ${currentLeader.V.toFixed(2)})`}
+                      {currentLeader.feasible ? (
+                        <>
+                          FACTIBLE (<TermTooltip term="V">V</TermTooltip> = 0)
+                        </>
+                      ) : (
+                        <>
+                          INVIABLE (<TermTooltip term="V">V</TermTooltip> ={' '}
+                          {currentLeader.V.toFixed(2)})
+                        </>
+                      )}
                     </span>
                   </div>
                 )}

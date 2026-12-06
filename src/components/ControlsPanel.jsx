@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Play,
   Pause,
@@ -10,9 +10,141 @@ import {
   Gauge,
   Hash,
   Sparkles,
+  AlertCircle,
 } from 'lucide-react';
 import { ALGORITHMS } from '../engine/algorithms.js';
-import { LEVELS, DEFAULT_GA_PARAMS } from '../engine/problem.js';
+import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS } from '../engine/problem.js';
+import TermTooltip from './TermTooltip.jsx';
+
+const SEED_MIN = 1;
+const SEED_MAX = 30;
+
+const PARAM_SPECS = Object.freeze({
+  N: {
+    key: 'N',
+    label: 'Población N',
+    min: 10,
+    max: 300,
+    step: 1,
+    integer: true,
+    unit: '',
+    hint: '10–300',
+  },
+  T: {
+    key: 'T',
+    label: 'Generaciones T',
+    min: 5,
+    max: 200,
+    step: 1,
+    integer: true,
+    unit: '',
+    hint: '5–200',
+  },
+  tauTam: {
+    key: 'tauTam',
+    label: 'Umbral τ_tam (mm)',
+    tooltipTerm: 'tau_tam',
+    min: GENE_BOUNDS.tam.min,
+    max: GENE_BOUNDS.tam.max,
+    step: 1,
+    integer: false,
+    unit: ' mm',
+    hint: '20–80 mm',
+  },
+  tauBrix: {
+    key: 'tauBrix',
+    label: 'Umbral τ_brix (°Brix)',
+    tooltipTerm: 'tau_brix',
+    min: GENE_BOUNDS.brix.min,
+    max: GENE_BOUNDS.brix.max,
+    step: 0.5,
+    integer: false,
+    unit: ' °Brix',
+    hint: '5–16 °Brix',
+  },
+  tauDef: {
+    key: 'tauDef',
+    label: 'Umbral τ_def (%)',
+    tooltipTerm: 'tau_def',
+    min: GENE_BOUNDS.def.min,
+    max: GENE_BOUNDS.def.max,
+    step: 1,
+    integer: false,
+    unit: '%',
+    hint: '0–30%',
+  },
+  pc: {
+    key: 'pc',
+    label: 'Prob. Cruce p_c',
+    min: 0,
+    max: 1,
+    step: 0.05,
+    integer: false,
+    unit: '',
+    hint: '0.00–1.00',
+  },
+  pm: {
+    key: 'pm',
+    label: 'Prob. Mutación p_m',
+    min: 0,
+    max: 1,
+    step: 0.05,
+    integer: false,
+    unit: '',
+    hint: '0.00–1.00',
+  },
+  elitismCount: {
+    key: 'elitismCount',
+    label: 'Elitismo AG-R (k_e)',
+    min: 0,
+    max: 10,
+    step: 1,
+    integer: true,
+    unit: '',
+    hint: '0–10',
+  },
+});
+
+const PARAM_ORDER = [
+  'N',
+  'T',
+  'tauTam',
+  'tauBrix',
+  'tauDef',
+  'pc',
+  'pm',
+  'elitismCount',
+];
+
+function buildDraftsFromParams(params) {
+  return {
+    N: String(params.N),
+    T: String(params.T),
+    tauTam: String(params.tauTam),
+    tauBrix: String(params.tauBrix),
+    tauDef: String(params.tauDef),
+    pc: String(params.pc),
+    pm: String(params.pm),
+    elitismCount: String(params.elitismCount),
+  };
+}
+
+function isNavigationKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return true;
+  return [
+    'Backspace',
+    'Delete',
+    'Tab',
+    'Enter',
+    'Escape',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowUp',
+    'ArrowDown',
+    'Home',
+    'End',
+  ].includes(e.key);
+}
 
 const ALGORITHM_FORMULAS = {
   BA: {
@@ -56,6 +188,13 @@ export default function ControlsPanel({
   onReset,
 }) {
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [seedDraft, setSeedDraft] = useState(() => String(seed));
+  const [seedWarning, setSeedWarning] = useState(null);
+  const [paramDrafts, setParamDrafts] = useState(() => buildDraftsFromParams(customParams));
+  const [paramWarning, setParamWarning] = useState(null);
+
+  const seedFocusedRef = useRef(false);
+  const focusedParamRef = useRef(null);
 
   const activeLevel = LEVELS[levelId];
   const algMeta = ALGORITHM_FORMULAS[algorithmId];
@@ -64,6 +203,35 @@ export default function ControlsPanel({
   const isCompleted = status === 'completed';
   const canPauseOrResume = isRunning || (isPaused && currentGen < maxGen);
   const canStepNext = !isCompleted;
+
+  const numericSeed = Math.max(
+    SEED_MIN,
+    Math.min(SEED_MAX, Math.trunc(Number(seed) || SEED_MIN))
+  );
+  const isMinSeed = numericSeed <= SEED_MIN;
+  const isMaxSeed = numericSeed >= SEED_MAX;
+
+  // Sincroniza borradores locales cuando cambian las propiedades desde fuera del campo activo
+  useEffect(() => {
+    if (!seedFocusedRef.current) {
+      setSeedDraft(String(numericSeed));
+    }
+  }, [numericSeed]);
+
+  useEffect(() => {
+    setParamWarning(null);
+  }, [levelId]);
+
+  useEffect(() => {
+    setParamDrafts((prev) => {
+      const next = buildDraftsFromParams(customParams);
+      const activeKey = focusedParamRef.current;
+      if (activeKey && Object.prototype.hasOwnProperty.call(prev, activeKey)) {
+        next[activeKey] = prev[activeKey];
+      }
+      return next;
+    });
+  }, [customParams]);
 
   const totalEvaluations = customParams.N * (customParams.T + 1);
   const msPerGen = Math.round(1000 / speedGenPerSec);
@@ -78,22 +246,227 @@ export default function ControlsPanel({
     customParams.pm !== DEFAULT_GA_PARAMS.pm ||
     customParams.elitismCount !== DEFAULT_GA_PARAMS.elitismCount;
 
-  const handleSeedInput = (e) => {
-    const raw = e.target.value;
-    if (raw === '') {
-      onChangeSeed('');
-      return;
-    }
-    const parsed = parseInt(raw, 10);
-    if (!Number.isNaN(parsed)) {
-      onChangeSeed(Math.max(1, Math.min(999999, parsed)));
+  const handleDecrementSeed = () => {
+    if (isMinSeed) return;
+    const next = Math.max(SEED_MIN, numericSeed - 1);
+    setSeedDraft(String(next));
+    setSeedWarning(null);
+    onChangeSeed(next);
+  };
+
+  const handleIncrementSeed = () => {
+    if (isMaxSeed) return;
+    const next = Math.min(SEED_MAX, numericSeed + 1);
+    setSeedDraft(String(next));
+    setSeedWarning(null);
+    onChangeSeed(next);
+  };
+
+  const handleSeedKeyDown = (e) => {
+    if (isNavigationKey(e)) return;
+    if (e.key.length === 1 && !/^\d$/.test(e.key)) {
+      e.preventDefault();
+      setSeedDraft(String(SEED_MIN));
+      onChangeSeed(SEED_MIN);
+      setSeedWarning(
+        e.key === '-'
+          ? 'No se admiten valores negativos: la semilla volvió a 1 (rango [1, 30]).'
+          : 'Solo se permiten enteros entre 1 y 30: la semilla volvió a 1.'
+      );
     }
   };
 
-  const handleSeedBlur = () => {
-    if (seed === '' || !Number.isFinite(Number(seed)) || Number(seed) < 1) {
-      onChangeSeed(1);
+  const handleSeedInput = (e) => {
+    const raw = e.target.value;
+
+    if (e.target.validity?.badInput) {
+      setSeedDraft(String(SEED_MIN));
+      onChangeSeed(SEED_MIN);
+      setSeedWarning('Entrada inválida: la semilla volvió a 1 (rango permitido: 1 a 30).');
+      return;
     }
+
+    if (raw === '') {
+      setSeedDraft('');
+      return;
+    }
+
+    const trimmed = raw.trim();
+    const num = Number(trimmed);
+
+    if (!Number.isFinite(num) || !/^-?\d+(\.\d+)?$/.test(trimmed)) {
+      setSeedDraft(String(SEED_MIN));
+      onChangeSeed(SEED_MIN);
+      setSeedWarning('Entrada inválida: la semilla volvió a 1 (rango permitido: 1 a 30).');
+      return;
+    }
+
+    if (num < SEED_MIN) {
+      setSeedDraft(String(SEED_MIN));
+      onChangeSeed(SEED_MIN);
+      setSeedWarning('Valor fuera de rango (< 1): la semilla volvió a 1.');
+      return;
+    }
+
+    if (num > SEED_MAX) {
+      setSeedDraft(String(SEED_MAX));
+      onChangeSeed(SEED_MAX);
+      setSeedWarning('Valor fuera de rango (> 30): la semilla se acotó a 30.');
+      return;
+    }
+
+    const intVal = Math.trunc(num);
+    if (!Number.isInteger(num)) {
+      setSeedDraft(String(intVal));
+      onChangeSeed(intVal);
+      setSeedWarning(`Solo enteros: la semilla se ajustó a ${intVal} (rango [1, 30]).`);
+      return;
+    }
+
+    setSeedDraft(String(intVal));
+    setSeedWarning(null);
+    onChangeSeed(intVal);
+  };
+
+  const handleSeedBlur = () => {
+    seedFocusedRef.current = false;
+    const trimmed = seedDraft.trim();
+    const num = Number(trimmed);
+
+    if (trimmed === '' || !Number.isFinite(num) || num < SEED_MIN) {
+      setSeedDraft(String(SEED_MIN));
+      onChangeSeed(SEED_MIN);
+      setSeedWarning('Valor vacío o menor a 1: la semilla volvió a 1 (rango [1, 30]).');
+      return;
+    }
+
+    if (num > SEED_MAX) {
+      setSeedDraft(String(SEED_MAX));
+      onChangeSeed(SEED_MAX);
+      setSeedWarning('Valor mayor a 30: la semilla se acotó a 30 (rango [1, 30]).');
+      return;
+    }
+
+    const intVal = Math.trunc(num);
+    setSeedDraft(String(intVal));
+    onChangeSeed(intVal);
+  };
+
+  const getParamMax = (key) => {
+    const spec = PARAM_SPECS[key];
+    if (key === 'elitismCount') {
+      return Math.min(spec.max, customParams.N);
+    }
+    return spec.max;
+  };
+
+  const handleParamKeyDown = (key, e) => {
+    if (isNavigationKey(e)) return;
+    const spec = PARAM_SPECS[key];
+    const allowedPattern = spec.integer ? /^\d$/ : /^[\d.]$/;
+    if (e.key.length === 1 && !allowedPattern.test(e.key)) {
+      e.preventDefault();
+      if (e.key === '-' || /[a-zA-Z]/.test(e.key)) {
+        setParamDrafts((prev) => ({ ...prev, [key]: String(spec.min) }));
+        onChangeCustomParam(key, spec.min);
+        setParamWarning(
+          `${spec.label}: entrada inválida, acotada a ${spec.min}${spec.unit} (rango [${spec.min}, ${getParamMax(key)}]${spec.unit}).`
+        );
+      }
+    }
+  };
+
+  const handleParamChange = (key, e) => {
+    const spec = PARAM_SPECS[key];
+    const maxVal = getParamMax(key);
+    const raw = e.target.value;
+
+    if (e.target.validity?.badInput) {
+      setParamDrafts((prev) => ({ ...prev, [key]: String(spec.min) }));
+      onChangeCustomParam(key, spec.min);
+      setParamWarning(
+        `${spec.label}: entrada no numérica, restablecida a ${spec.min}${spec.unit}.`
+      );
+      return;
+    }
+
+    if (raw === '') {
+      setParamDrafts((prev) => ({ ...prev, [key]: '' }));
+      return;
+    }
+
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num < 0 || (num === 0 && spec.min > 0)) {
+      setParamDrafts((prev) => ({ ...prev, [key]: String(spec.min) }));
+      onChangeCustomParam(key, spec.min);
+      setParamWarning(
+        `${spec.label}: valor fuera de rango, acotado al mínimo (${spec.min}${spec.unit}).`
+      );
+      return;
+    }
+
+    if (num > maxVal) {
+      const clampedMax = spec.integer ? Math.trunc(maxVal) : maxVal;
+      setParamDrafts((prev) => ({ ...prev, [key]: String(clampedMax) }));
+      onChangeCustomParam(key, clampedMax);
+      setParamWarning(
+        `${spec.label}: valor fuera de rango, acotado al máximo (${clampedMax}${spec.unit}).`
+      );
+      return;
+    }
+
+    if (num < spec.min) {
+      // Permite teclear dígitos intermedios (p. ej. '4' camino a '45' en τ_tam ∈ [20, 80]),
+      // manteniendo en el estado real el valor acotado al mínimo seguro.
+      setParamDrafts((prev) => ({ ...prev, [key]: raw }));
+      onChangeCustomParam(key, spec.min);
+      return;
+    }
+
+    const validVal = spec.integer ? Math.trunc(num) : num;
+    setParamDrafts((prev) => ({
+      ...prev,
+      [key]: spec.integer && !Number.isInteger(num) ? String(validVal) : raw,
+    }));
+    setParamWarning(null);
+    onChangeCustomParam(key, validVal);
+  };
+
+  const handleParamBlur = (key) => {
+    focusedParamRef.current = null;
+    const spec = PARAM_SPECS[key];
+    const maxVal = getParamMax(key);
+    const raw = String(paramDrafts[key] ?? '').trim();
+    const num = Number(raw);
+
+    if (raw === '' || !Number.isFinite(num) || num < spec.min) {
+      setParamDrafts((prev) => ({ ...prev, [key]: String(spec.min) }));
+      onChangeCustomParam(key, spec.min);
+      setParamWarning(
+        `${spec.label}: ajustado al rango válido [${spec.min}, ${maxVal}]${spec.unit}.`
+      );
+      return;
+    }
+
+    if (num > maxVal) {
+      const clampedMax = spec.integer ? Math.trunc(maxVal) : maxVal;
+      setParamDrafts((prev) => ({ ...prev, [key]: String(clampedMax) }));
+      onChangeCustomParam(key, clampedMax);
+      setParamWarning(
+        `${spec.label}: ajustado al rango válido [${spec.min}, ${clampedMax}]${spec.unit}.`
+      );
+      return;
+    }
+
+    const cleanVal = spec.integer ? Math.trunc(num) : Number(num.toFixed(4));
+    setParamDrafts((prev) => ({ ...prev, [key]: String(cleanVal) }));
+    onChangeCustomParam(key, cleanVal);
+  };
+
+  const handleRestorePresets = () => {
+    focusedParamRef.current = null;
+    setParamWarning(null);
+    onResetCustomParams();
   };
 
   return (
@@ -148,7 +521,11 @@ export default function ControlsPanel({
                     : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                 }`}
               >
-                <div className="text-sm font-bold">{alg.shortName}</div>
+                <div className="text-sm font-bold">
+                  <TermTooltip term={alg.id} focusable={false}>
+                    {alg.shortName}
+                  </TermTooltip>
+                </div>
                 <div className="text-[10px] opacity-80 truncate">
                   {alg.id === 'BA'
                     ? 'Aleatoria'
@@ -211,9 +588,15 @@ export default function ControlsPanel({
         {/* Resumen de umbrales activos */}
         <div className="rounded-xl bg-slate-950/70 border border-slate-800/80 px-3 py-2.5 text-[11px] font-mono text-slate-300 space-y-1">
           <div className="flex items-center justify-between">
-            <span>τ_tam ≥ {customParams.tauTam} mm</span>
-            <span>τ_brix ≥ {customParams.tauBrix} °Brix</span>
-            <span>τ_def ≤ {customParams.tauDef}%</span>
+            <span>
+              <TermTooltip term="tau_tam">τ_tam</TermTooltip> ≥ {customParams.tauTam} mm
+            </span>
+            <span>
+              <TermTooltip term="tau_brix">τ_brix</TermTooltip> ≥ {customParams.tauBrix} °Brix
+            </span>
+            <span>
+              <TermTooltip term="tau_def">τ_def</TermTooltip> ≤ {customParams.tauDef}%
+            </span>
           </div>
           <div className="flex items-center justify-between text-slate-400 pt-1 border-t border-slate-800/70">
             <span>
@@ -226,7 +609,7 @@ export default function ControlsPanel({
         </div>
       </div>
 
-      {/* 3. Semilla PRNG (Mulberry32) */}
+      {/* 3. Semilla PRNG (Mulberry32) restringida estrictamente a enteros [1, 30] */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <label
@@ -234,39 +617,72 @@ export default function ControlsPanel({
             className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400"
           >
             <Hash className="w-3.5 h-3.5 text-emerald-400" />
-            Semilla PRNG (Mulberry32)
+            <span>
+              Semilla PRNG (<TermTooltip term="Mulberry32">Mulberry32</TermTooltip>)
+            </span>
           </label>
-          <span className="text-[10px] text-slate-500 font-mono">Protocolo: 1–30</span>
+          <span className="text-[10px] text-slate-400 font-mono">Rango estricto: 1–30</span>
         </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => onChangeSeed(Math.max(1, (Number(seed) || 1) - 1))}
-            className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-sm border border-slate-700 transition-colors"
-            title="Decrementar semilla"
+            disabled={isMinSeed}
+            onClick={handleDecrementSeed}
+            className={`px-3 py-2 rounded-lg font-mono text-sm border transition-colors ${
+              isMinSeed
+                ? 'bg-slate-900/50 text-slate-600 border-slate-800 cursor-not-allowed'
+                : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 cursor-pointer'
+            }`}
+            title={isMinSeed ? 'Límite mínimo alcanzado (1)' : 'Decrementar semilla'}
+            aria-label="Decrementar semilla"
           >
             −
           </button>
           <input
             id="seed-input"
             type="number"
-            min={1}
-            max={999999}
+            inputMode="numeric"
+            min={SEED_MIN}
+            max={SEED_MAX}
             step={1}
-            value={seed}
+            value={seedDraft}
+            onFocus={() => {
+              seedFocusedRef.current = true;
+            }}
+            onKeyDown={handleSeedKeyDown}
             onChange={handleSeedInput}
             onBlur={handleSeedBlur}
-            className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white focus:outline-none focus:border-emerald-400"
+            className={`w-full rounded-lg bg-slate-950 border px-3 py-2 text-center font-mono text-sm text-white focus:outline-none transition-colors ${
+              seedWarning
+                ? 'border-amber-500/70 focus:border-amber-400'
+                : 'border-slate-700 focus:border-emerald-400'
+            }`}
           />
           <button
             type="button"
-            onClick={() => onChangeSeed(Math.min(999999, (Number(seed) || 1) + 1))}
-            className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-sm border border-slate-700 transition-colors"
-            title="Incrementar semilla"
+            disabled={isMaxSeed}
+            onClick={handleIncrementSeed}
+            className={`px-3 py-2 rounded-lg font-mono text-sm border transition-colors ${
+              isMaxSeed
+                ? 'bg-slate-900/50 text-slate-600 border-slate-800 cursor-not-allowed'
+                : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 cursor-pointer'
+            }`}
+            title={isMaxSeed ? 'Límite máximo alcanzado (30)' : 'Incrementar semilla'}
+            aria-label="Incrementar semilla"
           >
             +
           </button>
         </div>
+        {seedWarning && (
+          <p
+            role="status"
+            aria-live="polite"
+            className="flex items-start gap-1.5 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5 leading-snug"
+          >
+            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-400" />
+            <span>{seedWarning}</span>
+          </p>
+        )}
       </div>
 
       {/* 4. Controles de Ejecución y Animación */}
@@ -397,161 +813,64 @@ export default function ControlsPanel({
         {showAdvanced && (
           <div className="mt-3 space-y-3 rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs">
             <div className="grid grid-cols-2 gap-2.5">
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Población N
-                </label>
-                <input
-                  type="number"
-                  min={10}
-                  max={300}
-                  step={2}
-                  value={customParams.N}
-                  onChange={(e) =>
-                    onChangeCustomParam('N', Math.max(4, Math.min(500, Number(e.target.value) || 10)))
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Generaciones T
-                </label>
-                <input
-                  type="number"
-                  min={5}
-                  max={200}
-                  step={1}
-                  value={customParams.T}
-                  onChange={(e) =>
-                    onChangeCustomParam('T', Math.max(1, Math.min(300, Number(e.target.value) || 5)))
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Umbral τ_tam (mm)
-                </label>
-                <input
-                  type="number"
-                  min={20}
-                  max={80}
-                  step={1}
-                  value={customParams.tauTam}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'tauTam',
-                      Math.max(20, Math.min(80, Number(e.target.value) || 20))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Umbral τ_brix (°Brix)
-                </label>
-                <input
-                  type="number"
-                  min={5}
-                  max={16}
-                  step={0.5}
-                  value={customParams.tauBrix}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'tauBrix',
-                      Math.max(5, Math.min(16, Number(e.target.value) || 5))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Umbral τ_def (%)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={30}
-                  step={1}
-                  value={customParams.tauDef}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'tauDef',
-                      Math.max(0, Math.min(30, Number(e.target.value) || 0))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Prob. Cruce p_c
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={customParams.pc}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'pc',
-                      Math.max(0, Math.min(1, Number(e.target.value) || 0))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Prob. Mutación p_m
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={customParams.pm}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'pm',
-                      Math.max(0, Math.min(1, Number(e.target.value) || 0))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] text-slate-400 mb-1">
-                  Elitismo AG-R (k_e)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  step={1}
-                  value={customParams.elitismCount}
-                  onChange={(e) =>
-                    onChangeCustomParam(
-                      'elitismCount',
-                      Math.max(0, Math.min(10, Number(e.target.value) || 0))
-                    )
-                  }
-                  className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100"
-                />
-              </div>
+              {PARAM_ORDER.map((key) => {
+                const spec = PARAM_SPECS[key];
+                const effectiveMax = getParamMax(key);
+                return (
+                  <div key={key}>
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <label
+                        htmlFor={`param-${key}`}
+                        className="block text-[11px] text-slate-300 truncate"
+                      >
+                        {spec.tooltipTerm ? (
+                          <TermTooltip term={spec.tooltipTerm}>{spec.label}</TermTooltip>
+                        ) : (
+                          spec.label
+                        )}
+                      </label>
+                      <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                        [{spec.min}–{effectiveMax}]
+                      </span>
+                    </div>
+                    <input
+                      id={`param-${key}`}
+                      type="number"
+                      min={spec.min}
+                      max={effectiveMax}
+                      step={spec.step}
+                      value={paramDrafts[key]}
+                      onFocus={() => {
+                        focusedParamRef.current = key;
+                      }}
+                      onKeyDown={(e) => handleParamKeyDown(key, e)}
+                      onChange={(e) => handleParamChange(key, e)}
+                      onBlur={() => handleParamBlur(key)}
+                      className="w-full rounded bg-slate-900 border border-slate-700 px-2 py-1 font-mono text-slate-100 focus:outline-none focus:border-emerald-400"
+                    />
+                  </div>
+                );
+              })}
             </div>
+
+            {paramWarning && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="flex items-start gap-1.5 text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5 leading-snug"
+              >
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-400" />
+                <span>{paramWarning}</span>
+              </p>
+            )}
 
             {isModifiedFromPreset && (
               <button
                 type="button"
-                onClick={onResetCustomParams}
-                className="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-semibold border border-slate-700 transition-colors"
+                onClick={handleRestorePresets}
+                className="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-semibold border border-slate-700 transition-colors cursor-pointer"
               >
-                Restaurar Valores Oficiales del Nivel {levelId}
+                Restaurar Valores Predeterminados del Nivel {levelId}
               </button>
             )}
           </div>
