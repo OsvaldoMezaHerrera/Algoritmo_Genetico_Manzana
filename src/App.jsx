@@ -8,7 +8,8 @@ import {
   FlaskConical,
 } from 'lucide-react';
 import { LEVELS, DEFAULT_GA_PARAMS, GENE_BOUNDS, clamp } from './engine/problem.js';
-import { runAlgorithm, ALGORITHMS } from './engine/algorithms.js';
+import { ALGORITHMS } from './engine/algorithms.js';
+import { checkPythonEngineHealth, executeAlgorithmRun } from './engine/apiClient.js';
 import ControlsPanel from './components/ControlsPanel.jsx';
 import ScatterCanvas from './components/ScatterCanvas.jsx';
 import MetricsPanel from './components/MetricsPanel.jsx';
@@ -66,9 +67,10 @@ function clampSeed(rawSeed) {
   return Math.max(1, Math.min(30, Math.trunc(num)));
 }
 export default function App() {
-  // Pestaña activa de navegación principal
+  // Pestaña activa de navegación principal y estado de conexión al motor Python 3
   const [activeTab, setActiveTab] = useState('simulator'); // 'simulator' | 'benchmark'
   const [benchmarkBundle, setBenchmarkBundle] = useState(null);
+  const [pythonConnected, setPythonConnected] = useState(false);
 
   // Configuración experimental del simulador en vivo
   const [algorithmId, setAlgorithmId] = useState('AG-R');
@@ -91,6 +93,34 @@ export default function App() {
   const genIndexRef = useRef(0);
   const maxGenRef = useRef(customParams.T);
   const speedRef = useRef(speedGenPerSec);
+  const runReqIdRef = useRef(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    let retryTimer = null;
+
+    const verifyHealth = async (attempt = 0) => {
+      const health = await checkPythonEngineHealth();
+      if (cancelled) return;
+      if (health.connected) {
+        setPythonConnected(true);
+        return;
+      }
+      if (attempt < 4) {
+        retryTimer = setTimeout(() => verifyHealth(attempt + 1), 400);
+      } else {
+        setPythonConnected(false);
+      }
+    };
+
+    verifyHealth();
+    return () => {
+      cancelled = true;
+      if (retryTimer !== null) {
+        clearTimeout(retryTimer);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     speedRef.current = speedGenPerSec;
@@ -107,6 +137,7 @@ export default function App() {
 
   // Reinicio limpio al estado inicial ('idle')
   const resetPlayback = useCallback(() => {
+    runReqIdRef.current += 1;
     stopRaf();
     setStatus('idle');
     setRunData(null);
@@ -145,10 +176,11 @@ export default function App() {
   };
 
   /**
-   * Ejecuta el motor algorítmico de forma 100% síncrona y aislada ANTES de iniciar
-   * cualquier fotograma de animación (garantizando separación estricta t_alg vs. t_anim).
+   * Ejecuta el motor algorítmico en Python 3 (con respaldo local en JS si no responde)
+   * de forma estrictamente aislada ANTES de iniciar cualquier fotograma de animación
+   * (garantizando separación estricta t_alg vs. t_anim).
    */
-  const computeIsolatedRun = useCallback(() => {
+  const computeIsolatedRun = useCallback(async () => {
     const validSeed = clampSeed(seed);
     if (seed !== validSeed) {
       setSeed(validSeed);
@@ -162,7 +194,8 @@ export default function App() {
       recordHistory: true,
     };
 
-    const result = runAlgorithm(algorithmId, config, validSeed);
+    const { result, usedPython } = await executeAlgorithmRun(algorithmId, config, validSeed);
+    setPythonConnected(usedPython);
 
     // Precalcular conteo acumulado de factibles por paso para O(1) en BA
     const cumulativeFeasible = [];
@@ -224,9 +257,12 @@ export default function App() {
   }, [status, runData, stopRaf]);
 
   // Acción: Ejecutar desde t = 0
-  const handleRun = () => {
+  const handleRun = async () => {
     stopRaf();
-    const computed = computeIsolatedRun();
+    const reqId = ++runReqIdRef.current;
+    const computed = await computeIsolatedRun();
+    if (reqId !== runReqIdRef.current) return;
+
     const lastGen = computed.history.length - 1;
 
     maxGenRef.current = lastGen;
@@ -252,12 +288,15 @@ export default function App() {
   };
 
   // Acción: Paso siguiente (t -> t + 1)
-  const handleNextStep = () => {
+  const handleNextStep = async () => {
     stopRaf();
-    const tStepStart = performance.now();
 
     if (!runData || status === 'idle') {
-      const computed = computeIsolatedRun();
+      const reqId = ++runReqIdRef.current;
+      const computed = await computeIsolatedRun();
+      if (reqId !== runReqIdRef.current) return;
+
+      const tStepStart = performance.now();
       const lastGen = computed.history.length - 1;
       maxGenRef.current = lastGen;
       genIndexRef.current = 0;
@@ -276,6 +315,7 @@ export default function App() {
       return;
     }
 
+    const tStepStart = performance.now();
     const lastGen = runData.history.length - 1;
     if (genIndexRef.current < lastGen) {
       const nextGen = genIndexRef.current + 1;
@@ -321,9 +361,20 @@ export default function App() {
         {/* Encabezado Principal */}
         <header className="border-b border-slate-800/90 pb-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
-              <Cpu className="w-4 h-4" />
-              Optimización Evolutiva con Restricciones · Control de Calidad Agroindustrial
+            <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+              <div className="inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+                <Cpu className="w-4 h-4" />
+                Optimización Evolutiva con Restricciones · Control de Calidad Agroindustrial
+              </div>
+              {pythonConnected && (
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-300"
+                  title="Motor algorítmico activo ejecutándose en Python 3"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Motor: Python 3
+                </span>
+              )}
             </div>
             <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
               Selección Óptima de Manzana mediante Algoritmo Genético Restringido (
@@ -523,6 +574,7 @@ export default function App() {
             <BenchmarkView
               benchmarkBundle={benchmarkBundle}
               onSaveBenchmarkBundle={setBenchmarkBundle}
+              onEngineStatusChange={setPythonConnected}
             />
           </main>
         )}

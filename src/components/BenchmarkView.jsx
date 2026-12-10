@@ -19,12 +19,8 @@ import {
   X,
 } from 'lucide-react';
 import { LEVELS } from '../engine/problem.js';
-import {
-  runVerificationTests,
-  runFullBenchmark,
-  LEVEL_IDS,
-  ALGORITHM_IDS,
-} from '../engine/benchmark.js';
+import { LEVEL_IDS, ALGORITHM_IDS } from '../engine/benchmark.js';
+import { executeBenchmarkSuite } from '../engine/apiClient.js';
 import TermTooltip from './TermTooltip.jsx';
 
 const CANVAS_WIDTH = 1600;
@@ -884,6 +880,7 @@ function FigureLightboxModal({
 export default function BenchmarkView({
   benchmarkBundle,
   onSaveBenchmarkBundle,
+  onEngineStatusChange,
 }) {
   const [isRunning, setIsRunning] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -916,28 +913,29 @@ export default function BenchmarkView({
     setIsRunning(true);
 
     // Cede un fotograma al navegador para pintar el estado de cálculo y luego
-    // ejecuta las 270 corridas de forma aislada y síncrona.
-    benchTimerRef.current = setTimeout(() => {
+    // solicita las 270 corridas al motor en Python 3 (con respaldo local en JS).
+    benchTimerRef.current = setTimeout(async () => {
       benchTimerRef.current = null;
       hasAutoCompletedRef.current = true;
 
       try {
-        const verification = runVerificationTests();
-        const data = runFullBenchmark();
+        const { verification, benchmarkData: data, usedPython } =
+          await executeBenchmarkSuite();
+        if (onEngineStatusChange) {
+          onEngineStatusChange(usedPython);
+        }
         if (!data || !Array.isArray(data.cells)) {
           throw new Error('El motor experimental no devolvió una estructura de celdas válida.');
         }
-        if (isMountedRef.current) {
-          onSaveBenchmarkBundle({
-            verification,
-            data,
-            executedAt: new Date().toLocaleTimeString('es-MX', {
-              hour: '2-digit',
-              minute: '2-digit',
-              second: '2-digit',
-            }),
-          });
-        }
+        onSaveBenchmarkBundle({
+          verification,
+          data,
+          executedAt: new Date().toLocaleTimeString('es-MX', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          }),
+        });
       } catch (err) {
         console.error('Error durante la evaluación comparativa de 270 corridas:', err);
         if (isMountedRef.current) {
@@ -953,7 +951,7 @@ export default function BenchmarkView({
         }
       }
     }, 35);
-  }, [onSaveBenchmarkBundle]);
+  }, [onSaveBenchmarkBundle, onEngineStatusChange]);
 
   // Ejecución inicial automática compatible con React.StrictMode
   useEffect(() => {

@@ -5,10 +5,13 @@
   "description": "Optimización con Restricciones en Selección de Manzana mediante Algoritmo Genético Restringido (AG-R)",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/devLauncher.mjs",
+    "dev:vite": "vite",
+    "dev:backend": "python3 backend/server.py",
     "build": "vite build",
     "preview": "vite preview",
-    "benchmark": "node scripts/runBenchmarks.mjs"
+    "benchmark": "python3 backend/run_benchmarks.py",
+    "benchmark:js": "node scripts/runBenchmarks.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
